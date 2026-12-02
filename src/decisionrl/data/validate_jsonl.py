@@ -7,6 +7,8 @@
 
 问题 ID 格式：<数据集名>-<6位全局序号>-<语料级任务标签>。
 """
+from .paths import data_path
+
 import csv
 import hashlib
 import json
@@ -15,7 +17,7 @@ import os
 import re
 from collections import OrderedDict
 
-from convert_to_jsonl import (
+from .convert_to_jsonl import (
     AG_NEWS_LABELS,
     BANKING77_DESC,
     CLINC_DESC,
@@ -24,7 +26,8 @@ from convert_to_jsonl import (
     SRC,
 )
 
-DST = os.path.expanduser("~/project/datasets_jsonl")
+DST = str(data_path("classification"))
+DECISIONS_DST = str(data_path("decisions"))
 
 DATASETS = {
     "ag_news": {
@@ -251,9 +254,10 @@ def main():
 
 # ================= 决策类数据集（convert_decisions.py 输出，扁平目录 + hard/soft 拆分） =================
 
-from convert_decisions import (
+from .convert_decisions import (
     OPEN_JEV_SPLITS,
     OPEN_JEV_TASKS,
+    discover_open_jev_tasks,
     SRC as DSRC,
     decisionpivot_convert_row,
     eikos_convert_row,
@@ -422,7 +426,7 @@ def check_folder(name, split_specs, id_re):
                 except StopIteration:
                     errors.append(f"{name}/{split}: {mode} 文件早于重放耗尽")
                     continue
-                rel = os.path.relpath(mode_paths[mode], DST)
+                rel = os.path.relpath(mode_paths[mode], DECISIONS_DST)
                 loc = f"{rel}:{i}"
                 if got is None:
                     errors.append(f"{loc}: JSON 解析失败 {dup}")
@@ -474,11 +478,11 @@ def folder_specs(name, splits, kind, task=None, hard_soft=True):
     for split in splits:
         if hard_soft:
             mode_paths = {
-                "hard": os.path.join(DST, name, f"{split}_hard.jsonl"),
-                "soft": os.path.join(DST, name, f"{split}_soft.jsonl"),
+                "hard": os.path.join(DECISIONS_DST, name, f"{split}_hard.jsonl"),
+                "soft": os.path.join(DECISIONS_DST, name, f"{split}_soft.jsonl"),
             }
         else:
-            mode_paths = {None: os.path.join(DST, name, f"{split}.jsonl")}
+            mode_paths = {None: os.path.join(DECISIONS_DST, name, f"{split}.jsonl")}
         specs.append((split, mode_paths))
     KIND[name] = kind
     TASK[name] = task
@@ -490,6 +494,7 @@ def rid(prefix):
 
 
 def validate_decision_folders():
+    OPEN_JEV_TASKS[:] = discover_open_jev_tasks()
     results = {}
     checks = [
         ("eikos_decisions", rid("eikos_decisions"), folder_specs("eikos_decisions", EIKOS_SPLITS, "eikos")),
@@ -507,7 +512,7 @@ def validate_decision_folders():
         (f"open_jev-{t}", rid("open_jev"), folder_specs(f"open_jev-{t}", OPEN_JEV_SPLITS, "open_jev", task=t))
         for t in OPEN_JEV_TASKS
     ]
-    pj_path = os.path.join(DST, "procedural_tasks.json")
+    pj_path = os.path.join(DECISIONS_DST, "procedural_tasks.json")
     if not os.path.exists(pj_path):
         results["procedural_typed_decisions"] = (0, ["procedural_tasks.json 缺失（先运行 convert_decisions.py）"], [])
     else:

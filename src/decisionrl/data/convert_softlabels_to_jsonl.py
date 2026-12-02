@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """将 soft_label_benchmark/ 七个来源的非 one-hot 软标签转换为《数据构造指南》JSONL 格式，
-输出到 ~/project/datasets_softlabels/（每个数据集一个文件夹，<split>_soft.jsonl，一决策项一记录）。
+输出到 data/processed/softlabel_delivery/（每个数据集一个文件夹，<split>_soft.jsonl，一决策项一记录）。
 
 记录格式（与 datasets_decisions_sample 一致）：
   {"state": <文本>,
@@ -11,14 +11,16 @@
 score 概率补齐到完整等级（缺失等级填 0.0）；choice 的 criteria 值一律转为字符串。
 校验：概率和=1（1e-6）、概率键与 criteria 完全一致、非全零、ID 唯一。
 """
+from .paths import data_path, require_empty_output
+
 import json
 import math
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-SRC = Path(__file__).resolve().parent / 'soft_label_benchmark'
-DST = Path.home() / 'project/datasets_softlabels'
+SRC = data_path("soft_sources")
+DST = data_path("soft_delivery")
 
 # (dataset, glob pattern, split 取文件名, tag 函数名)
 DATASETS = {
@@ -160,9 +162,10 @@ def split_of(ds, fname, rec):
 
 
 def convert():
-    if DST.exists():
-        for old in DST.glob('*/*_soft.jsonl'):
-            old.unlink()
+    require_empty_output(DST)
+    missing = [ds for ds in DATASETS if not list((SRC / ds).glob("*.jsonl"))]
+    if missing:
+        raise FileNotFoundError(f"Missing extracted sources: {missing}")
     stats = defaultdict(Counter)
     for ds in DATASETS:
         outdir = DST / ds

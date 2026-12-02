@@ -7,16 +7,18 @@ Never convert hard labels to artificial soft labels.
 Expects originals already downloaded under ./original_downloads/
 (see download step in README_minojev_sys1cal_extraction.md).
 """
+from .paths import data_path, require_empty_output, downloaded_revisions
+
 import csv
 import json
 import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from extract_s1_jev_softlabels import normalize_distribution, category
+from .extract_s1_jev_softlabels import normalize_distribution, category
 
-ROOT = Path(__file__).resolve().parent
-OUT = ROOT / 'minojev_sys1cal_softlabels'
+ROOT = data_path("benchmark_raw")
+OUT = data_path("minojev_sys1cal")
 MINOJEV_FILES = (
     [(f'general/{s}.jsonl', 'general', s) for s in ('train', 'dev', 'test', 'ood')]
     + [(f'maze/{s}.jsonl', 'maze', s) for s in ('train', 'dev', 'test')]
@@ -51,7 +53,7 @@ def make_files(out):
 
 
 def extract_minojev(emit, stats):
-    root = ROOT / 'original_downloads' / 'zeredy879'
+    root = ROOT / 'zeredy879'
     for rel, group, split in MINOJEV_FILES:
         path = root / rel
         if not path.is_file():
@@ -98,7 +100,7 @@ def extract_minojev(emit, stats):
 
 
 def extract_sys1cal(emit, stats):
-    root = ROOT / 'original_downloads' / 'RPorcedda'
+    root = ROOT / 'RPorcedda'
     for rel, cfg in SYS1CAL_FILES:
         path = root / rel
         if not path.is_file():
@@ -161,7 +163,7 @@ def summarize(out, stats):
         total[ds].update(cnt)
     summary = {
         'verification': 'measured_from_downloaded_files',
-        'source_revisions': {'zeredy879/minojev-data': 'a562314997', 'RPorcedda/Sys1Cal-v1': '103602309f'},
+        'source_revisions': downloaded_revisions(),
         'totals': {ds: dict(cnt) for ds, cnt in total.items()},
         'by_config_split_task': {
             f'{ds} | {cfg} | {split} | {task}': dict(cnt)
@@ -176,7 +178,7 @@ def summarize(out, stats):
 
 
 def main():
-    OUT.mkdir(parents=True, exist_ok=True)
+    require_empty_output(OUT)
     emit, close_all = make_files(OUT)
     stats = defaultdict(Counter)
     try:

@@ -8,6 +8,8 @@ Datasets:
 Never convert hard labels to artificial soft labels.
 Requires: pip install 'huggingface_hub>=0.29' 'pyarrow>=17'
 """
+from .paths import data_path, require_empty_output
+
 import argparse
 import csv
 import json
@@ -303,7 +305,7 @@ soft labels from hard `label` values.
 
 
 def download_files(out, no_download):
-    root=out/'original_downloads'
+    root=data_path("benchmark_raw")
     hashes={}
     if no_download:
         return root, hashes
@@ -332,11 +334,11 @@ def download_files(out, no_download):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--output',default='./S1Arena_JevBench_softlabels',help='Output directory')
+    p.add_argument('--output',default=str(data_path("s1_jev")),help='Output directory')
     p.add_argument('--no-download',action='store_true',help='Use already-downloaded original files in OUTPUT/original_downloads')
     args=p.parse_args()
     out=Path(args.output)
-    out.mkdir(parents=True,exist_ok=True)
+    require_empty_output(out)
     input_root,hashes=download_files(out,args.no_download)
     emit,close_all=make_files(out)
     stats=defaultdict(Counter)

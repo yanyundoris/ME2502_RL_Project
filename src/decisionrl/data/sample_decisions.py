@@ -4,12 +4,16 @@
 比例分层抽样（seed=42，不放回），保证 hard/soft 与 split 比例不变；
 抽样结果写入 datasets_decisions_sample/<同名文件夹>/。
 """
+from .paths import data_path, require_empty_output
+
 import os
+import argparse
 import random
+import hashlib
 import shutil
 
-SRC = os.path.expanduser("~/project/datasets_decisions")
-DST = os.path.expanduser("~/project/datasets_decisions_sample")
+SRC = str(data_path("decisions"))
+DST = str(data_path("sampled"))
 LIMIT = 100_000
 SEED = 42
 
@@ -27,14 +31,24 @@ def sample_file(src, dst, k, seed):
     total = count_lines(src)
     rng = random.Random(seed)
     keep = set(rng.sample(range(total), k))
-    with open(src) as fin, open(dst, "w") as fout:
+    with open(src, encoding="utf-8") as fin, open(dst, "w", encoding="utf-8") as fout:
         for i, line in enumerate(fin):
             if i in keep:
                 fout.write(line)
 
 
 def main():
-    os.makedirs(DST, exist_ok=True)
+    global LIMIT, SEED
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--limit", type=int, default=LIMIT)
+    parser.add_argument("--seed", type=int, default=SEED)
+    args = parser.parse_args()
+    if args.limit < 1:
+        parser.error("--limit must be positive")
+    LIMIT, SEED = args.limit, args.seed
+    if not os.path.isdir(SRC):
+        raise FileNotFoundError(SRC)
+    require_empty_output(DST)
     report = []
     for folder in sorted(os.listdir(SRC)):
         fdir = os.path.join(SRC, folder)
@@ -63,7 +77,7 @@ def main():
         for f in files:
             if alloc[f] > 0:
                 sample_file(os.path.join(fdir, f), os.path.join(out_dir, f),
-                            alloc[f], hash((folder, f, SEED)) & 0xFFFFFFFF)
+                            alloc[f], int.from_bytes(hashlib.sha256(f"{folder}/{f}/{SEED}".encode()).digest()[:8], "big"))
         report.append((folder, total, LIMIT, total - LIMIT))
 
     print(f"{'folder':<55} {'原记录数':>10} {'抽样后':>10} {'丢弃':>8}")

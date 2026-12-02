@@ -8,11 +8,13 @@
   - genuine_soft  : max < 0.95（明确的概率分布）
 输出报告到 verify_soft_report.json 并打印汇总表。
 """
+from .paths import data_path
+
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent / 'datasets_softlabels'
+ROOT = data_path("soft_delivery")
 
 
 def bucket(mx):
@@ -56,6 +58,8 @@ def main():
               f'{cnt["near_onehot"]:10,d} {cnt["eps_smoothing"]:8,d} {cnt["onehot"]:6,d}   '
               f'{cnt["genuine_soft"]/tot*100:5.1f}%')
     tot = sum(grand.values())
+    if not tot:
+        raise SystemExit(f"No soft-label records found in {ROOT}")
     print(f'{"TOTAL":29s} {tot:7,d} {grand["genuine_soft"]:7,d} {grand["borderline"]:9,d} '
           f'{grand["near_onehot"]:10,d} {grand["eps_smoothing"]:8,d} {grand["onehot"]:6,d}   '
           f'{grand["genuine_soft"]/tot*100:5.1f}%')
@@ -65,7 +69,7 @@ def main():
         if b in ('onehot', 'eps_smoothing', 'near_onehot'):
             sus.update(cnt)
     print('\n可疑分布（max>=0.99）的题型构成:', dict(sus))
-    (Path(__file__).resolve().parent / 'verify_soft_report.json').write_text(
+    (ROOT / 'verify_soft_report.json').write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     print('\n报告已写入 verify_soft_report.json')
 

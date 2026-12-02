@@ -1,70 +1,75 @@
-"""把 datasets_decisions_sample 下同数据集的任务文件夹合并为单文件夹。
-
-- decisionpivot-<task>/ -> decisionpivot/
-- open_jev-<task>/        -> open_jev/
-- procedural_typed_decisions-<task>/ -> procedural_typed_decisions/
-- 按 <split>_<hard|soft>.jsonl 合并；合并时按数据集重新全局连续编号（问题 ID 格式不变），
-  因为 decisionpivot 各任务第三段均为 general 且序号各自从 0 开始，直接合并会重复。
-- 单文件夹数据集（eikos_decisions/tasksource_jev/typed_decisions_synth）不动。
-"""
+"""Merge sampled task folders into a separate output, preserving all input files."""
 import json
-import os
+import re
 import shutil
+from pathlib import Path
 
-SRC = os.path.expanduser("~/project/datasets_decisions_sample")
+from .paths import data_path, require_empty_output
+
+SRC = data_path("sampled")
+DST = data_path("merged")
 GROUP_PREFIXES = ("decisionpivot-", "open_jev-", "procedural_typed_decisions-")
-SPLIT_ORDER = ["train", "validation", "test", "heldout", "calibration", "ood"]
+SPLIT_ORDER = ["train", "validation", "test", "heldout", "calibration", "calib", "ood"]
 
 
-def renumber(line, group, seq):
-    r = json.loads(line)
-    new_q = {}
-    new_g = {}
-    for qid, qdef in r["questions"].items():
-        rest = qid.split("-", 2)[2]  # 原序号后的部分（类型标签[-问题键]）保留
-        new_id = f"{group}-{seq:06d}-{rest}"
-        new_q[new_id] = qdef
-        new_g[new_id] = r["gold"][qid]
-    r["questions"] = new_q
-    r["gold"] = new_g
-    return json.dumps(r, ensure_ascii=False)
+def renumber(record, group, seq):
+    questions, gold = {}, {}
+    if set(record["questions"]) != set(record["gold"]):
+        raise ValueError("questions/gold keys differ")
+    for qid, question in record["questions"].items():
+        match = re.fullmatch(r".+?-\d{6,}-(.+)", qid)
+        if not match:
+            raise ValueError(f"Cannot preserve ID suffix: {qid}")
+        new_id = f"{group}-{seq:06d}-{match.group(1)}"
+        questions[new_id] = question
+        gold[new_id] = record["gold"][qid]
+        seq += 1
+    return {**record, "questions": questions, "gold": gold}, seq
+
+
+def file_order(name):
+    split = name.rsplit("_", 1)[0]
+    return (SPLIT_ORDER.index(split) if split in SPLIT_ORDER else len(SPLIT_ORDER), name)
 
 
 def main():
-    folders = [d for d in sorted(os.listdir(SRC))
-               if os.path.isdir(os.path.join(SRC, d)) and not d.startswith(".")]
-    groups = {}
-    for d in folders:
-        hit = next((p for p in GROUP_PREFIXES if d.startswith(p)), None)
-        if hit:
-            groups.setdefault(hit.rstrip("-"), []).append(d)
+    source, output = Path(SRC).resolve(), Path(DST).resolve()
+    if source == output or source in output.parents or output in source.parents:
+        raise ValueError("Merge input and output must be disjoint directories")
+    if not source.is_dir():
+        raise FileNotFoundError(source)
+    folders = sorted(p for p in source.iterdir() if p.is_dir() and not p.name.startswith("."))
+    if not folders:
+        raise ValueError(f"No dataset folders in {source}")
+    groups, singles = {}, []
+    for folder in folders:
+        prefix = next((p for p in GROUP_PREFIXES if folder.name.startswith(p)), None)
+        if prefix:
+            groups.setdefault(prefix[:-1], []).append(folder)
         else:
-            print(f"skip(单数据集): {d}")
-
+            singles.append(folder)
+    if set(groups) & {p.name for p in singles}:
+        raise ValueError("Input contains both task folders and an already-merged dataset")
+    require_empty_output(output)
+    for folder in singles:
+        shutil.copytree(folder, output / folder.name)
     for group, members in groups.items():
-        gdir = os.path.join(SRC, group)
-        os.makedirs(gdir, exist_ok=True)
-        seq = 0
-        splits = ["validation"] if group == "decisionpivot" else SPLIT_ORDER
-        for split in splits:
-            for hs in ("hard", "soft"):
-                fname = f"{split}_{hs}.jsonl"
-                parts = [m for m in members if os.path.exists(os.path.join(SRC, m, fname))]
-                if not parts:
-                    continue
-                out = os.path.join(gdir, fname)
-                n = 0
-                with open(out, "w") as fout:
-                    for m in parts:
-                        with open(os.path.join(SRC, m, fname)) as fin:
-                            for line in fin:
-                                fout.write(renumber(line, group, seq) + "\n")
-                                seq += 1
-                                n += 1
-                print(f"{group}/{fname}: {n} 条 (from {len(parts)} tasks)")
-        for m in members:
-            shutil.rmtree(os.path.join(SRC, m))
-        print(f"-> {group} 合并完成，共 {seq} 条，原 {len(members)} 个任务文件夹已删除\n")
+        target = output / group
+        target.mkdir()
+        files = sorted({p.name for member in members for p in member.glob("*.jsonl")}, key=file_order)
+        seq = scenes = 0
+        for name in files:
+            with (target / name).open("w", encoding="utf-8") as out:
+                for member in members:
+                    path = member / name
+                    if not path.exists():
+                        continue
+                    with path.open(encoding="utf-8") as stream:
+                        for line in stream:
+                            record, seq = renumber(json.loads(line), group, seq)
+                            out.write(json.dumps(record, ensure_ascii=False) + "\n")
+                            scenes += 1
+        print(f"{group}: {scenes} scenes, {seq} globally unique question IDs")
 
 
 if __name__ == "__main__":

@@ -7,14 +7,16 @@
 Writes directly into ./soft_label_benchmark/{opendecisions,jevalt_data,jevalt_bench}/.
 Never convert hard labels to artificial soft labels.
 """
+from .paths import data_path, require_empty_output, downloaded_revisions
+
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from extract_s1_jev_softlabels import normalize_distribution, category
+from .extract_s1_jev_softlabels import normalize_distribution, category
 
-ROOT = Path(__file__).resolve().parent
-OUT = ROOT / 'soft_label_benchmark'
+ROOT = data_path("benchmark_raw")
+OUT = data_path("other_soft")
 
 
 def save_jsonl(f, record):
@@ -23,7 +25,7 @@ def save_jsonl(f, record):
 
 def extract_opendecisions(stats):
     writers = {}
-    path = ROOT / 'original_downloads/jgeuter/opendecisions.jsonl'
+    path = ROOT / 'jgeuter/opendecisions.jsonl'
     with path.open(encoding='utf-8') as f:
         for line in f:
             if not line.strip():
@@ -74,7 +76,7 @@ def extract_opendecisions(stats):
 def extract_jevalt(repo, subdir, files, stats):
     writers = {}
     for rel, name in files:
-        path = ROOT / 'original_downloads/mertkayacs' / rel
+        path = ROOT / 'mertkayacs' / repo.split('/')[-1] / rel
         if not path.is_file():
             raise FileNotFoundError(f'Missing {path}')
         with path.open(encoding='utf-8') as f:
@@ -123,6 +125,7 @@ def extract_jevalt(repo, subdir, files, stats):
 
 
 def main():
+    require_empty_output(OUT)
     for d in ('opendecisions', 'jevalt_data', 'jevalt_bench'):
         (OUT / d).mkdir(parents=True, exist_ok=True)
     stats = defaultdict(Counter)
@@ -138,11 +141,7 @@ def main():
 
     summary = {
         'verification': 'measured_from_downloaded_files',
-        'source_revisions': {
-            'jgeuter/OpenDecisions': 'ff0b640be2',
-            'mertkayacs/jevalt-data': 'b168ce495b',
-            'mertkayacs/jevalt-bench': '82da0ec503',
-        },
+        'source_revisions': downloaded_revisions(),
         'by_source': {
             f'{ds} | {cfg}': dict(cnt) for (ds, cfg), cnt in sorted(stats.items())},
     }

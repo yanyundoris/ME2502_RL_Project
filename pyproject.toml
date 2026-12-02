@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "decisionrl"
+version = "0.1.0"
+description = "DecisionRL data preparation utilities"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+data = ["datasets", "huggingface_hub", "numpy", "pandas", "pyarrow"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

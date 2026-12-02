@@ -8,6 +8,8 @@
   - 问题 ID 符合 <数据集>-<≥6位序号>-<标签> 且全局唯一
 输出 validation_report.json 并打印汇总；任何一条不通过即非零退出。
 """
+from .paths import data_path
+
 import json
 import math
 import re
@@ -15,7 +17,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent / 'datasets_softlabel_delivery'
+ROOT = data_path("soft_delivery")
 ID_RE = re.compile(r'[a-z0-9_]+-\d{6,}-[a-z0-9_]+')
 
 
@@ -68,7 +70,10 @@ def main():
     ids = set()
     per_file = {}
     bad = Counter()
-    for f in sorted(ROOT.glob('*/*.jsonl')):
+    files = sorted(ROOT.glob("*/*.jsonl"))
+    if not files:
+        raise SystemExit(f"No JSONL files found in {ROOT}")
+    for f in files:
         n = 0
         with f.open(encoding='utf-8') as fh:
             for lineno, line in enumerate(fh, 1):
@@ -78,12 +83,12 @@ def main():
                 try:
                     json.loads(line, object_pairs_hook=no_dup_object)
                     check_line(line, ids)
-                except (AssertionError, json.JSONDecodeError) as e:
+                except (AssertionError, json.JSONDecodeError, KeyError, TypeError, AttributeError, ValueError) as e:
                     bad[f'{f.parent.name}/{f.name}:{lineno} {str(e)[:80]}'] += 1
         per_file[f'{f.parent.name}/{f.name}'] = n
     total = sum(per_file.values())
     report = {'files': per_file, 'total_records': total, 'unique_ids': len(ids),
-              'failures': dict(bad), 'verdict': 'PASS' if not bad and total == len(ids) else 'FAIL'}
+              'failures': dict(bad), 'verdict': 'PASS' if total > 0 and not bad and total == len(ids) else 'FAIL'}
     (ROOT / 'validation_report.json').write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     for name, n in sorted(per_file.items()):

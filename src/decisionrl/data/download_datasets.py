@@ -1,9 +1,11 @@
 """Download AG News / DAIR Emotion / Banking77 / SMS Spam / CLINC OOS."""
+from .paths import data_path, require_empty_output
+
 import os
 
 from datasets import load_dataset
 
-OUT = os.path.expanduser("~/project/datasets")
+OUT = str(data_path("classification_raw"))
 
 
 def save_splits(ds_dict, name):
@@ -21,7 +23,7 @@ def save_splits(ds_dict, name):
 
 
 def main():
-    os.makedirs(OUT, exist_ok=True)
+    require_empty_output(OUT)
 
     print("== AG News (fancyzhx/ag_news) ==")
     save_splits(load_dataset("fancyzhx/ag_news"), "ag_news")

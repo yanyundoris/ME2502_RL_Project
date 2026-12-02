@@ -1,7 +1,7 @@
 """将 6 个"决策类"数据集转换为《数据构造指南》JSONL 训练数据格式。
 
-数据源: ~/project/datasets_decisions/
-输出:   ~/project/datasets_jsonl/
+数据源: data/raw/decisions/
+输出:   data/processed/decisions/
 
 与 6 个分类数据集（convert_to_jsonl.py）格式约定一致：
 state / questions / gold 三必填字段，UTF-8 单行压缩 JSON，probabilities 显式给出。
@@ -11,7 +11,7 @@ state / questions / gold 三必填字段，UTF-8 单行压缩 JSON，probabiliti
 - decisionpivot-<task>/（48 个）：train_<hard|soft>.jsonl
 - open_jev-<task>/（11 个）：5 split × <hard|soft>
 - procedural_typed_decisions-<task>/（18 个）：3 split × <hard|soft>
-- typed_decisions_synth/：保持不动（不在本脚本重建范围）
+- typed_decisions_synth/：重新从源 JSONL 转换
 
 软硬标签规则：按决策项拆分——probabilities 恰好一个 1.0 其余 0.0 → hard，
 其余真实分布（含 noul 分数值、score 非 one-hot）→ soft。多问题记录的硬/软问题
@@ -25,6 +25,8 @@ typed_decisions_synth=domain。
 
 行级转换函数（*_convert_row）为纯函数：传入 (row, seq)，转换与校验共用同一逻辑。
 """
+from .paths import data_path, require_empty_output
+
 import glob
 import json
 import math
@@ -34,14 +36,20 @@ import shutil
 
 import pandas as pd
 
-SRC = os.path.expanduser("~/project/datasets_decisions")
-DST = os.path.expanduser("~/project/datasets_jsonl")
+SRC = str(data_path("decisions_raw"))
+DST = str(data_path("decisions"))
 
 SLUG_RE = re.compile(r"[^a-z0-9]+")
-OPEN_JEV_TASKS = [  # browser-drone-expansion-v1-redistributable 与 release-v2 重复，已排除；仅保留真实任务目录
-    t for t in sorted(os.listdir(os.path.join(SRC, "Open-Jev/data")))
-    if t != "browser-drone-expansion-v1-redistributable" and os.path.isdir(os.path.join(SRC, "Open-Jev/data", t))
-]
+OPEN_JEV_TASKS = []
+
+
+def discover_open_jev_tasks():
+    root = os.path.join(SRC, "Open-Jev/data")
+    return [t for t in sorted(os.listdir(root))
+            if t != "browser-drone-expansion-v1-redistributable"
+            and os.path.isdir(os.path.join(root, t))]
+
+
 OPEN_JEV_SPLITS = ["train", "validation", "test", "calibration", "ood"]
 SOURCE_SPLITS = ["train", "validation", "test", "heldout", "calibration", "ood"]
 
@@ -115,8 +123,7 @@ class SplitWriter:
 
 def fresh_dir(name):
     out_dir = os.path.join(DST, name)
-    shutil.rmtree(out_dir, ignore_errors=True)
-    os.makedirs(out_dir)
+    require_empty_output(out_dir)
     return out_dir
 
 
@@ -157,8 +164,9 @@ def eikos_convert_row(r, seq):
 
 
 def iter_eikos(split):
-    for line in open(os.path.join(SRC, f"eikos-decisions/data/core/{split}.jsonl"), encoding="utf-8"):
-        yield json.loads(line)
+    with open(os.path.join(SRC, f"eikos-decisions/data/core/{split}.jsonl"), encoding="utf-8") as stream:
+        for line in stream:
+            yield json.loads(line)
 
 
 def convert_eikos():
@@ -212,8 +220,9 @@ def decisionpivot_convert_row(r, seq):
 
 
 def iter_decisionpivot(task):
-    for line in open(os.path.join(SRC, f"DecisionPivot/tasks/{task}/items.jsonl"), encoding="utf-8"):
-        yield json.loads(line)
+    with open(os.path.join(SRC, f"DecisionPivot/tasks/{task}/items.jsonl"), encoding="utf-8") as stream:
+        for line in stream:
+            yield json.loads(line)
 
 
 def convert_decisionpivot():
@@ -458,7 +467,7 @@ def convert_procedural():
     return stats
 
 
-# ---------------------------------------------------------------- typed_decisions_synth（保持不动，不在此重建）
+# ---------------------------------------------------------------- typed_decisions_synth
 
 def synth_convert_row(r, seq):
     """gold 标量 → one-hot（纯硬标签）。一条记录可含多个问题，ID 追加原问题键 slug。"""
@@ -491,29 +500,42 @@ def synth_convert_row(r, seq):
 
 
 def iter_synth(split):
-    for line in open(os.path.join(SRC, f"typed-decisions-synth/data/{split}.jsonl"), encoding="utf-8"):
-        yield json.loads(line)
+    with open(os.path.join(SRC, f"typed-decisions-synth/data/{split}.jsonl"), encoding="utf-8") as stream:
+        for line in stream:
+            yield json.loads(line)
 
 
 # ---------------------------------------------------------------- main
 
-def clean_legacy():
-    for name in LEGACY_DIRS:
-        shutil.rmtree(os.path.join(DST, name), ignore_errors=True)
-    for pat in ("decisionpivot-*", "open_jev-*", "procedural_typed_decisions-*"):
-        for d in glob.glob(os.path.join(DST, pat)):
-            shutil.rmtree(d, ignore_errors=True)
+
+def convert_synth():
+    out_dir = fresh_dir("typed_decisions_synth")
+    seq = 0
+    stats = {}
+    for split in ("train", "validation"):
+        count = 0
+        with open(os.path.join(out_dir, split + ".jsonl"), "w", encoding="utf-8") as out:
+            for row in iter_synth(split):
+                record = synth_convert_row(row, seq)
+                if record is not None:
+                    dump(record, out)
+                    seq += 1
+                    count += 1
+        stats[split] = count
+    return stats
 
 
 def main():
     os.makedirs(DST, exist_ok=True)
-    clean_legacy()
+    require_empty_output(DST)
+    OPEN_JEV_TASKS[:] = discover_open_jev_tasks()
     report = {
         "eikos_decisions": convert_eikos(),
         "decisionpivot": convert_decisionpivot(),
         "tasksource_jev": convert_tasksource(),
         "open_jev": convert_open_jev(),
         "procedural_typed_decisions": convert_procedural(),
+        "typed_decisions_synth": convert_synth(),
     }
     with open(os.path.join(DST, "decisions_report.json"), "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=1)

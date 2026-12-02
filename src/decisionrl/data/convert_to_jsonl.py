@@ -1,15 +1,17 @@
-"""将 5 个文本分类数据集转换为《数据构造指南》要求的 JSONL 训练数据格式。
+"""将 6 个文本分类数据集转换为《数据构造指南》要求的 JSONL 训练数据格式。
 
-输出: ~/project/datasets_jsonl/<dataset>/<split>.jsonl
+输出: data/processed/classification/<dataset>/<split>.jsonl
 幂等: 每次运行先删除对应输出目录再重新生成。
 """
+from .paths import data_path, require_empty_output
+
 import csv
 import json
 import os
 import shutil
 
-SRC = os.path.expanduser("~/project/datasets")
-DST = os.path.expanduser("~/project/datasets_jsonl")
+SRC = str(data_path("classification_raw"))
+DST = str(data_path("classification"))
 
 AG_NEWS_LABELS = {"0": "World", "1": "Sports", "2": "Business", "3": "Sci/Tech"}
 EMOTION_LABELS = {"0": "sadness", "1": "joy", "2": "love", "3": "anger", "4": "fear", "5": "surprise"}
@@ -273,8 +275,7 @@ def convert_dataset(name, task_tag, splits, instructions, candidate_ids, descrip
     {"instructions": ..., "criteria": {"false": ..., "true": ...}, "true_label": <映射到 "true" 的样本标签>}。
     """
     out_dir = os.path.join(DST, name)
-    shutil.rmtree(out_dir, ignore_errors=True)
-    os.makedirs(out_dir, exist_ok=True)
+    require_empty_output(out_dir)
 
     if noul is not None:
         question = {"type": "noul", "instructions": noul["instructions"], "criteria": noul["criteria"]}

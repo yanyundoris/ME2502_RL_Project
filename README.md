@@ -12,6 +12,7 @@ ME2502 Reinforcement Learning Course Project — **DecisionRL**
 - [Proposal 源码](reports/proposal/rlcd_proposal.tex)
 - [Proposal PDF](artifacts/reports/ME2502_Project_Proposal_DecisionRL.pdf)
 - [编译、Overleaf 与图表重绘说明](reports/README.md)
+- [数据下载、预处理、校验与汇总代码说明](docs/data_preparation/README.md)
 
 ## 项目结构
 
@@ -19,7 +20,7 @@ ME2502 Reinforcement Learning Course Project — **DecisionRL**
 reports/
   final/         Final report 的完整 Overleaf 项目、图表及其来源
   proposal/      Proposal 源码及学院 logo
-src/             模型、训练、数据处理和评估代码（预留）
+src/             数据准备工具；模型、训练和评估代码预留
 configs/         实验配置（预留）
 data/
   raw/           原始数据（内容不提交）
@@ -31,8 +32,8 @@ artifacts/
 build/           编译日志、中间文件及旧的本地产物（不提交）
 ```
 
-当前仓库包含报告和报告配套绘图脚本；`src/`、`configs/`、`data/`、`results/`
-已留好位置，尚未导入完整训练代码或实验数据。
+当前仓库包含报告、报告配套绘图脚本和数据准备代码；
+`configs/`、`data/`、`results/` 已留好位置，尚未导入训练实现或实验数据。
 
 ## 本地编译
 
