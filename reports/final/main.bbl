@@ -1,0 +1,279 @@
+\begin{thebibliography}{34}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Almeida(2026)]{r6}
+D.~Almeida.
+\newblock {Introducing System One Models \& Jev}, 2026.
+\newblock URL
+  \url{https://typesafe.ai/blog/introducing-system-one-models-and-jev}.
+\newblock TypeSafe official announcement.
+
+\bibitem[{anthony-maio}(2026)]{r21}
+{anthony-maio}.
+\newblock {eve-rlcd}, 2026.
+\newblock URL \url{https://github.com/anthony-maio/eve-rlcd}.
+\newblock Open-source software repository and author-reported experimental
+  results.
+
+\bibitem[{arnabgho}(2026)]{r27}
+{arnabgho}.
+\newblock {RLCD-lite: Simplified RL for Calibrated Decisions}, 2026.
+\newblock URL \url{https://github.com/arnabgho/rlcd-lite}.
+\newblock Open-source software repository.
+
+\bibitem[Chen et~al.(2026)Chen, Liu, An, Wang, and Zhou]{r34}
+T.~Chen, X.~Liu, R.~An, Z.~Wang, and M.~Zhou.
+\newblock {System1-Arena: Which Decisions Can Be Left to System 1?}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.21244v1}.
+\newblock arXiv:2610.21244v1. Dataset card:
+  \url{https://huggingface.co/datasets/C-Tianyu/S1-Arena}.
+
+\bibitem[Chu et~al.(2025)Chu, Zhai, Yang, Tong, Xie, Schuurmans, Le, Levine,
+  and Ma]{r3}
+Tianzhe Chu, Yuexiang Zhai, Jihan Yang, Shengbang Tong, Saining Xie, Dale
+  Schuurmans, Quoc~V Le, Sergey Levine, and Yi~Ma.
+\newblock {SFT Memorizes, RL Generalizes: A Comparative Study of Foundation
+  Model Post-training}.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine
+  Learning}, volume 267 of \emph{Proceedings of Machine Learning Research},
+  pages 10818--10838, 2025.
+\newblock URL \url{https://proceedings.mlr.press/v267/chu25c.html}.
+
+\bibitem[{Convai Innovations}(2026)]{r7}
+{Convai Innovations}.
+\newblock {Laya}, 2026.
+\newblock URL \url{https://huggingface.co/convaiinnovations/laya}.
+\newblock Model card.
+
+\bibitem[Damani et~al.(2026)Damani, Puri, Slocum, Shenfeld, Choshen, Kim, and
+  Andreas]{r16}
+M.~Damani, I.~Puri, S.~Slocum, I.~Shenfeld, L.~Choshen, Y.~Kim, and J.~Andreas.
+\newblock {Beyond Binary Rewards: Training LMs to Reason About Their
+  Uncertainty}.
+\newblock In \emph{International Conference on Learning Representations}, 2026.
+\newblock URL
+  \url{https://proceedings.iclr.cc/paper_files/paper/2026/hash/615675cc6e94ddb1a783904fb178b5f6-Abstract-Conference.html}.
+\newblock arXiv v2: \url{https://arxiv.org/abs/2507.16806v2}.
+
+\bibitem[Fan et~al.(2026)]{r19}
+C.~Fan et~al.
+\newblock {Beyond Verbalized Confidence: Calibrating Reasoners with
+  Differentiable Readouts}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.34857v1}.
+\newblock arXiv:2609.34857v1 (CREDO).
+
+\bibitem[Gao and Wang(2026)]{r28}
+Z.~Gao and P.~Wang.
+\newblock {OpenJev-RLCD: A Working RLCD Implementation}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.38850v1}.
+\newblock arXiv:2609.38850v1. Version-specific implementation:
+  \url{https://github.com/ZimmyGao/openjev-rlcd/blob/5859d2b893314fb3581f06e4e36c303e372b3f48/README.md#openjev-rlcd-arxiv-v1}.
+
+\bibitem[Gao et~al.(2026)Gao, Hu, Wang, Tao, and Wang]{r29}
+Z.~Gao, M.~Hu, J.~Wang, Z.~Tao, and P.~Wang.
+\newblock {Beyond Outcome Rewards: Post-Rationale Distribution Optimization for
+  Selective Prediction in Reasoning Models}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.38850v2}.
+\newblock arXiv:2609.38850v2 (PRDO; revised version of OpenJev-RLCD).
+
+\bibitem[Geuter et~al.(2026)Geuter, Cheng, and Alvarez-Melis]{r24}
+J.~Geuter, A.~Cheng, and D.~Alvarez-Melis.
+\newblock {Releasing the Inner Jev: A Simple Recipe for Open Decision Models},
+  2026.
+\newblock URL \url{https://arxiv.org/abs/2610.17205v2}.
+\newblock arXiv:2610.17205v2.
+
+\bibitem[Gneiting and Raftery(2007)]{r10}
+T.~Gneiting and A.~E. Raftery.
+\newblock {Strictly Proper Scoring Rules, Prediction, and Estimation}.
+\newblock \emph{Journal of the American Statistical Association}, 102\penalty0
+  (477):\penalty0 359--378, 2007.
+\newblock \doi{10.1198/016214506000001437}.
+\newblock URL \url{https://doi.org/10.1198/016214506000001437}.
+
+\bibitem[Guo et~al.(2017)Guo, Pleiss, Sun, and Weinberger]{r11}
+C.~Guo, G.~Pleiss, Y.~Sun, and K.~Q. Weinberger.
+\newblock {On Calibration of Modern Neural Networks}.
+\newblock In \emph{Proceedings of the 34th International Conference on Machine
+  Learning}, volume~70 of \emph{Proceedings of Machine Learning Research},
+  pages 1321--1330, 2017.
+\newblock URL \url{https://proceedings.mlr.press/v70/guo17a.html}.
+
+\bibitem[Guo et~al.(2025)Guo, Yang, Zhang, et~al.]{r1}
+Daya Guo, Dejian Yang, Haowei Zhang, et~al.
+\newblock {DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement
+  learning}.
+\newblock \emph{Nature}, 645:\penalty0 633--638, 2025.
+\newblock \doi{10.1038/s41586-025-09422-z}.
+\newblock URL \url{https://doi.org/10.1038/s41586-025-09422-z}.
+
+\bibitem[Hou et~al.(2026)Hou, Zhang, Cheng, Pan, Li, and Yang]{r5}
+Y.~Hou, F.~Zhang, Y.~Cheng, J.~Pan, X.~Li, and Z.~Yang.
+\newblock {Rethinking "RL Generalizes, SFT Memorizes": The Role of SFT Data},
+  2026.
+\newblock URL \url{https://arxiv.org/abs/2611.14912v2}.
+\newblock arXiv:2611.14912v2.
+
+\bibitem[Jin et~al.(2025)Jin, Luan, Ni, Lyu, Rabusseau, Rabbany, Precup, and
+  Hamdaqa]{r4}
+Hangzhan Jin, Sitao Luan, Tianwei Ni, Sicheng Lyu, Guillaume Rabusseau,
+  Reihaneh Rabbany, Doina Precup, and Mohammad Hamdaqa.
+\newblock {RL Fine-Tuning Heals OOD Forgetting in SFT}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2509.12235v3}.
+\newblock arXiv:2509.12235v3; first posted 2025, revised May 8, 2026.
+
+\bibitem[Kumar et~al.(2018)Kumar, Sarawagi, and Jain]{r12}
+A.~Kumar, S.~Sarawagi, and U.~Jain.
+\newblock {Trainable Calibration Measures for Neural Networks from Kernel Mean
+  Embeddings}.
+\newblock In \emph{Proceedings of the 35th International Conference on Machine
+  Learning}, volume~80 of \emph{Proceedings of Machine Learning Research},
+  pages 2805--2814, 2018.
+\newblock URL \url{https://proceedings.mlr.press/v80/kumar18a.html}.
+
+\bibitem[{Le Duc Minh}(2026)]{r25}
+{Le Duc Minh}.
+\newblock {Dissecting RLCD: What Reinforcement Learning Does (and Doesn't) Do
+  for Calibrated Typed Decisions}, 2026.
+\newblock URL \url{https://github.com/LakoreAI/sev}.
+\newblock Public reproduction, ablation results and technical report; not cited
+  as peer-reviewed research.
+
+\bibitem[Li et~al.(2025)Li, Xiong, Wu, and Hooi]{r20}
+Y.~Li, M.~Xiong, J.~Wu, and B.~Hooi.
+\newblock {ConfTuner: Training Large Language Models to Express Their
+  Confidence Verbally}.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~38, 2025.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2025/hash/4d4f7cf206bb00f9a38a5b6ae92cf79a-Abstract-Conference.html}.
+\newblock arXiv v2: \url{https://arxiv.org/abs/2508.18847v2}.
+
+\bibitem[{LocalLLaMA}(2026)]{r32}
+{LocalLLaMA}.
+\newblock {typed-decisions}, 2026.
+\newblock URL
+  \url{https://huggingface.co/datasets/LocalLLaMA/typed-decisions/blob/561333a8576d22875380b14d25a13065b046538c/README.md}.
+\newblock Dataset card (revision 561333a).
+
+\bibitem[M and M(2026)]{r8}
+Nandakishor M and Anjali M.
+\newblock {From Laya to Vega: Open Non-Autoregressive Decision Models with
+  Calibrated Probabilities}, 2026.
+\newblock URL \url{https://www.preprints.org/manuscript/202611.0781/v1}.
+\newblock Preprints.org, v1, posted November 9, 2026. DOI:
+  10.20944/preprints202611.0781.v1. Not peer reviewed.
+
+\bibitem[Mohamed et~al.(2020)Mohamed, Rosca, Figurnov, and Mnih]{r31}
+S.~Mohamed, M.~Rosca, M.~Figurnov, and A.~Mnih.
+\newblock {Monte Carlo Gradient Estimation in Machine Learning}.
+\newblock \emph{Journal of Machine Learning Research}, 21\penalty0
+  (132):\penalty0 1--62, 2020.
+\newblock URL \url{https://jmlr.org/papers/v21/19-346.html}.
+
+\bibitem[Mukhoti et~al.(2020)Mukhoti, Kulharia, Sanyal, Golodetz, Torr, and
+  Dokania]{r14}
+J.~Mukhoti, V.~Kulharia, A.~Sanyal, S.~Golodetz, P.~Torr, and P.~Dokania.
+\newblock {Calibrating Deep Neural Networks using Focal Loss}.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~33, 2020.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper/2020/hash/aeb7b30ef1d024a76f21a1d40e30c302-Abstract.html}.
+
+\bibitem[M{\"u}ller et~al.(2019)M{\"u}ller, Kornblith, and Hinton]{r13}
+R.~M{\"u}ller, S.~Kornblith, and G.~E. Hinton.
+\newblock {When Does Label Smoothing Help?}
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~32, 2019.
+\newblock URL
+  \url{https://papers.nips.cc/paper/2019/hash/f1748d6b0fd9d439f71450117eba2725-Abstract.html}.
+
+\bibitem[Palmer(2026)]{r23}
+J.~Palmer.
+\newblock {Kev}, 2026.
+\newblock URL \url{https://github.com/jaredpalmer/kev}.
+\newblock Open-source software repository; training and calibration
+  documentation.
+
+\bibitem[{Praveenrajus}(2026)]{r33}
+{Praveenrajus}.
+\newblock {jev-bench}, 2026.
+\newblock URL \url{https://huggingface.co/datasets/Praveenrajus/jev-bench}.
+\newblock Dataset card.
+
+\bibitem[Vaicenavicius et~al.(2019)Vaicenavicius, Widmann, Andersson, Lindsten,
+  Roll, and Sch{\"o}n]{r9}
+J.~Vaicenavicius, D.~Widmann, C.~Andersson, F.~Lindsten, J.~Roll, and
+  T.~Sch{\"o}n.
+\newblock {Evaluating Model Calibration in Classification}.
+\newblock In \emph{Proceedings of the Twenty-Second International Conference on
+  Artificial Intelligence and Statistics}, volume~89 of \emph{Proceedings of
+  Machine Learning Research}, pages 3459--3467, 2019.
+\newblock URL \url{https://proceedings.mlr.press/v89/vaicenavicius19a.html}.
+
+\bibitem[Wang et~al.(2026{\natexlab{a}})Wang, Jian, Wang, Yu, Si, Qin, Xiao,
+  and Guo]{r26}
+J.~Wang, Y.~Jian, D.~Wang, J.~Yu, Q.~Si, C.~Qin, Y.~Xiao, and H.~Guo.
+\newblock {UniJev: Separating Accuracy from Calibration in Trimodal System One
+  Decision Models}, 2026{\natexlab{a}}.
+\newblock URL \url{https://arxiv.org/abs/2610.25784v1}.
+\newblock arXiv:2610.25784v1.
+
+\bibitem[Wang et~al.(2026{\natexlab{b}})Wang, Luo, Zeng, Yu, Zhang, Xie, Jing,
+  and Wei]{r18}
+Shuoyuan Wang, Beier Luo, Hao Zeng, Chengyao Yu, Songxin Zhang, Zejian Xie,
+  Bingyi Jing, and Hongxin Wei.
+\newblock {On the Pitfalls of Verbalized Confidence Priors for Calibrating
+  Large Reasoning Models}, 2026{\natexlab{b}}.
+\newblock URL \url{https://arxiv.org/abs/2609.32470v1}.
+\newblock arXiv:2609.32470v1 (CalibSFT).
+
+\bibitem[Williams(1992)]{r30}
+R.~J. Williams.
+\newblock {Simple Statistical Gradient-Following Algorithms for Connectionist
+  Reinforcement Learning}.
+\newblock \emph{Machine Learning}, 8:\penalty0 229--256, 1992.
+\newblock \doi{10.1007/BF00992696}.
+\newblock URL \url{https://doi.org/10.1007/BF00992696}.
+
+\bibitem[Yaldiz et~al.(2026)Yaldiz, Spiliopoulou, Qi, Varia, Doss, and
+  Pappas]{r15}
+D.~N. Yaldiz, E.~Spiliopoulou, Z.~Qi, S.~Varia, S.~Doss, and N.~Pappas.
+\newblock {Balancing Classification and Calibration Performance in
+  Decision-Making LLMs via Calibration Aware Reinforcement Learning}.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  ACL 2026}, pages 12537--12553, 2026.
+\newblock \doi{10.18653/v1/2026.findings-acl.610}.
+\newblock URL \url{https://aclanthology.org/2026.findings-acl.610/}.
+
+\bibitem[Yang et~al.(2025)]{r2}
+A.~Yang et~al.
+\newblock {Qwen3 Technical Report}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2505.09388v1}.
+\newblock arXiv:2505.09388v1. Official post-training overview:
+  \url{https://qwenlm.github.io/blog/qwen3/}.
+
+\bibitem[Yuan(2026)]{r22}
+Y.~Yuan.
+\newblock {Learning a Calibrated Decision Head from Logged Bandit Feedback},
+  2026.
+\newblock URL \url{https://arxiv.org/abs/2611.15572v1}.
+\newblock arXiv:2611.15572v1 (CAPS).
+
+\bibitem[Zhang et~al.(2026)Zhang, Zhu, Li, Collier, and Vlachos]{r17}
+C.~Zhang, X.~Zhu, C.~Li, N.~Collier, and A.~Vlachos.
+\newblock {LoVeC: Reinforcement Learning for Better Verbalized Confidence in
+  Long-Form Generation}.
+\newblock In \emph{Proceedings of the 64th Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}, pages 33336--33363,
+  2026.
+\newblock \doi{10.18653/v1/2026.acl-long.1539}.
+\newblock URL \url{https://aclanthology.org/2026.acl-long.1539/}.
+\newblock arXiv v2: \url{https://arxiv.org/abs/2505.23912v2} (earlier title
+  uses ``Generations'').
+
+\end{thebibliography}

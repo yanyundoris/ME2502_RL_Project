@@ -1,0 +1,30 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{course_report_style}[2026/12/01 Local course-report fallback inspired by ICLR geometry]
+\RequirePackage[letterpaper,left=1.5in,right=1.5in,top=1in,bottom=1in,headheight=13pt]{geometry}
+\RequirePackage{mathptmx}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\textheight}{9in}
+\setlength{\emergencystretch}{1em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Reinforcement Learning Course Project}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\titleformat{\section}{\large\scshape\mdseries\raggedright}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\scshape\mdseries\raggedright}{\thesubsection}{.7em}{}
+\titleformat{\subsubsection}{\normalsize\scshape\mdseries\raggedright}{\thesubsubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\makeatletter
+% ICLR 2026: the top and bottom title-bar calls are commented out;
+% the active title macro uses left-aligned \LARGE\sc.
+% Course adaptation: retain named authors and the course header.
+\renewcommand{\maketitle}{\par\noindent
+{\raggedright\rmfamily\mdseries\LARGE\scshape\@title\par}
+\vspace{12pt}{\normalsize\bfseries\@author\par}\vspace{13pt}}
+\renewenvironment{abstract}{\begin{center}\bfseries Abstract\end{center}\begin{quote}\small}{\end{quote}\vspace{5pt}}
+\makeatother
+\raggedbottom

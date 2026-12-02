@@ -1,0 +1,73 @@
+\documentclass[10pt]{article}
+% Use official ICLR 2026 style if installed. The included fallback is a local
+% course-report style, not an official conference style file.
+\newif\ifofficialiclr
+\IfFileExists{iclr2026_conference.sty}{\officialiclrtrue\usepackage{iclr2026_conference,times}\iclrfinalcopy}{\officialiclrfalse\usepackage{course_report_style}}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx,booktabs,tabularx,array,float,multirow}
+\usepackage{xcolor}
+\usepackage{colortbl}
+% Publication-style table accents: the same method palette as the figures.
+\definecolor{MethodCE}{HTML}{0072B2}
+\definecolor{MethodRL}{HTML}{E69F00}
+\definecolor{MethodBrier}{HTML}{009E73}
+\definecolor{MethodStop}{HTML}{7F7F7F}
+\definecolor{TableHeader}{HTML}{E9EEF3}
+\definecolor{TableGroup}{HTML}{F3F5F7}
+\definecolor{TableStripe}{HTML}{FAFBFC}
+\newcommand{\methodkey}[2]{\textcolor{#1}{\rule{5.0pt}{5.0pt}}\,\,#2}
+% Ranking is conveyed typographically, not through cell backgrounds.
+\newcommand{\bestcell}[2]{\textbf{#2}}
+\newcommand{\secondcell}[1]{\underline{#1}}
+\newcommand{\runmark}{\ensuremath{\checkmark}}
+\newcommand{\notrun}{\textemdash}
+\newcommand{\tabband}{\rowcolor{TableHeader}[\dimexpr\tabcolsep+0.25pt\relax]}
+\definecolor{TableDivider}{HTML}{8493A1}
+\newcolumntype{F}[1]{>{\raggedright\arraybackslash}p{\dimexpr #1\linewidth-2\tabcolsep\relax}}
+\newcolumntype{G}[1]{>{\centering\arraybackslash}p{\dimexpr #1\linewidth-2\tabcolsep\relax}}
+\newcolumntype{N}[1]{>{\raggedleft\arraybackslash}p{\dimexpr #1\linewidth-2\tabcolsep\relax}}
+\newcommand{\grouphead}[3]{\multicolumn{#1}{G{#2}}{\textbf{#3}\par\nointerlineskip\vspace{2pt}{\color{TableDivider}\rule{\linewidth}{0.45pt}}\par\vspace{1pt}}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\grouprow}[2]{\rowcolor{TableGroup}\multicolumn{#1}{l}{\textbf{#2}}\\}
+\usepackage{enumitem}
+\usepackage{url}
+\ifofficialiclr\else\usepackage[round,authoryear]{natbib}\fi
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\usepackage{placeins}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\captionsetup{font=small,labelfont=bf,skip=6pt,justification=raggedright,singlelinecheck=false}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{2em}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.82}
+\title{From System 2 to System 1: Rethinking What RL Adds Beyond SFT in Calibrated Decisions}
+\author{Taihua Chen (260010020) \quad Yanyun LIU (260010215)\\Reinforcement Learning Course Project}
+\date{}
+\begin{document}
+\maketitle
+\ifofficialiclr\fancyhead[L]{Reinforcement Learning Course Project}\fi
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+\input{body}
+\FloatBarrier
+\IfFileExists{iclr2026_conference.bst}{\bibliographystyle{iclr2026_conference}}{\bibliographystyle{plainnat}}
+% Avoid a nearly empty last reference page after the table-layout revision.
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\bibliography{references}
+\end{document}

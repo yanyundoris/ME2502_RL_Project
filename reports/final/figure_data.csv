@@ -1,0 +1,78 @@
+question,source,metric,method,value,origin
+Q1,Typed,ECE,SFT 基线,0.127600,report.md Table 1
+Q1,Typed,Brier,SFT 基线,0.062600,report.md Table 1
+Q1,jev-bench,ECE,SFT 基线,0.237796,report.md Table 1
+Q1,jev-bench,Brier,SFT 基线,0.187008,report.md Table 1
+Q1,JevAlt,Brier,SFT 基线,0.120326,report.md Table 1
+Q1,Typed,ECE,历史 RL-v1（三轮）,0.129300,report.md Table 1
+Q1,Typed,Brier,历史 RL-v1（三轮）,0.056700,report.md Table 1
+Q1,jev-bench,ECE,历史 RL-v1（三轮）,0.193701,report.md Table 1
+Q1,jev-bench,Brier,历史 RL-v1（三轮）,0.169482,report.md Table 1
+Q1,JevAlt,Brier,历史 RL-v1（三轮）,0.124394,report.md Table 1
+Q1,Typed,ECE,RL2CE（五轮）,0.135000,report.md Table 1
+Q1,Typed,Brier,RL2CE（五轮）,0.052100,report.md Table 1
+Q1,jev-bench,ECE,RL2CE（五轮）,0.181900,report.md Table 1
+Q1,jev-bench,Brier,RL2CE（五轮）,0.163760,report.md Table 1
+Q1,JevAlt,Brier,RL2CE（五轮）,0.114170,report.md Table 1
+Q1,Typed,ECE,RLCD（五轮）,0.119600,report.md Table 1
+Q1,Typed,Brier,RLCD（五轮）,0.055500,report.md Table 1
+Q1,jev-bench,ECE,RLCD（五轮）,0.187410,report.md Table 1
+Q1,jev-bench,Brier,RLCD（五轮）,0.163871,report.md Table 1
+Q1,JevAlt,Brier,RLCD（五轮）,0.120127,report.md Table 1
+Q1,Typed,ECE,RL2Brier（五轮）,0.139000,report.md Table 1
+Q1,Typed,Brier,RL2Brier（五轮）,0.052900,report.md Table 1
+Q1,jev-bench,ECE,RL2Brier（五轮）,0.189958,report.md Table 1
+Q1,jev-bench,Brier,RL2Brier（五轮）,0.164988,report.md Table 1
+Q1,JevAlt,Brier,RL2Brier（五轮）,0.117725,report.md Table 1
+Q2,基础分类,soft Brier,CE,0.166435,report.md Table 2
+Q2,基础分类,soft Brier,RLCD,0.182833,report.md Table 2
+Q2,基础分类,soft Brier,Direct Brier,0.178127,report.md Table 2
+Q2,代码相关性,soft Brier,CE,0.351164,report.md Table 2
+Q2,代码相关性,soft Brier,RLCD,0.346450,report.md Table 2
+Q2,代码相关性,soft Brier,Direct Brier,0.346347,report.md Table 2
+Q2,对话,soft Brier,CE,0.383331,report.md Table 2
+Q2,对话,soft Brier,RLCD,0.380846,report.md Table 2
+Q2,对话,soft Brier,Direct Brier,0.386261,report.md Table 2
+Q2,游戏,soft Brier,CE,0.077849,report.md Table 2
+Q2,游戏,soft Brier,RLCD,0.069498,report.md Table 2
+Q2,游戏,soft Brier,Direct Brier,0.090293,report.md Table 2
+Q2,质量评判,soft Brier,CE,0.354499,report.md Table 2
+Q2,质量评判,soft Brier,RLCD,0.349890,report.md Table 2
+Q2,质量评判,soft Brier,Direct Brier,0.352193,report.md Table 2
+Q2,专业任务,soft Brier,CE,0.379450,report.md Table 2
+Q2,专业任务,soft Brier,RLCD,0.368373,report.md Table 2
+Q2,专业任务,soft Brier,Direct Brier,0.374826,report.md Table 2
+Q2,路由,soft Brier,CE,0.037409,report.md Table 2
+Q2,路由,soft Brier,RLCD,0.057874,report.md Table 2
+Q2,路由,soft Brier,Direct Brier,0.037443,report.md Table 2
+Q2,安全,soft Brier,CE,0.167581,report.md Table 2
+Q2,安全,soft Brier,RLCD,0.162651,report.md Table 2
+Q2,安全,soft Brier,Direct Brier,0.181687,report.md Table 2
+Q2,社会判断,soft Brier,CE,0.394877,report.md Table 2
+Q2,社会判断,soft Brier,RLCD,0.400602,report.md Table 2
+Q2,社会判断,soft Brier,Direct Brier,0.391304,report.md Table 2
+Q2,领域等权平均,soft Brier,CE,0.256955,report.md Table 2
+Q2,领域等权平均,soft Brier,RLCD,0.257668,report.md Table 2
+Q2,领域等权平均,soft Brier,Direct Brier,0.259831,report.md Table 2
+Q2,全体样本平均,soft Brier,CE,0.310916,report.md Table 2
+Q2,全体样本平均,soft Brier,RLCD,0.315183,report.md Table 2
+Q2,全体样本平均,soft Brier,Direct Brier,0.312025,report.md Table 2
+Q2,Domain-balanced mean,soft Brier,Initial SFT,0.227742,report.md Q2 narrative
+Q3,Typed,soft Brier,Stopped SFT,0.061000,report.md Table 3
+Q3,Typed,soft Brier,Continued CE,0.049300,report.md Table 3
+Q3,Typed,soft Brier,RLCD,0.050900,report.md Table 3
+Q3,jev-bench 三源等权,soft Brier,Stopped SFT,0.184985,report.md Table 3
+Q3,jev-bench 三源等权,soft Brier,Continued CE,0.175989,report.md Table 3
+Q3,jev-bench 三源等权,soft Brier,RLCD,0.169882,report.md Table 3
+Q3,JevAlt,soft Brier,Stopped SFT,0.112135,report.md Table 3
+Q3,JevAlt,soft Brier,Continued CE,0.105526,report.md Table 3
+Q3,JevAlt,soft Brier,RLCD,0.108747,report.md Table 3
+Q3,S1-Arena 九领域等权,soft Brier,Stopped SFT,0.259131,report.md Table 3
+Q3,S1-Arena 九领域等权,soft Brier,Continued CE,0.301562,report.md Table 3
+Q3,S1-Arena 九领域等权,soft Brier,RLCD,0.293000,report.md Table 3
+Q1,Typed soft,signed confidence gap (pp),CE,3.40,report.md Q1 narrative (hard gaps: confidence minus accuracy)
+Q1,Typed soft,signed confidence gap (pp),RLCD,4.25,report.md Q1 narrative (hard gaps: confidence minus accuracy)
+Q1,JevAlt soft,signed confidence gap (pp),CE,2.57,report.md Q1 narrative (hard gaps: confidence minus accuracy)
+Q1,JevAlt soft,signed confidence gap (pp),RLCD,3.45,report.md Q1 narrative (hard gaps: confidence minus accuracy)
+Q1,Typed hard,signed confidence gap (pp),CE,-13.50,report.md Q1 narrative (hard gaps: confidence minus accuracy)
+Q1,Typed hard,signed confidence gap (pp),RLCD,-11.93,report.md Q1 narrative (hard gaps: confidence minus accuracy)

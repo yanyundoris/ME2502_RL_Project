@@ -1,0 +1,6 @@
+source,closer_mean_confidence,lower_soft_brier,origin,overall_soft_reference_tendency
+Typed,CE,CE,report.md Q1 narrative and Table 1; pairwise CE vs RLCD only,Overconfidence
+JevAlt,CE,CE,report.md Q1 narrative and Table 1; pairwise CE vs RLCD only,Overconfidence
+GoEmotions,CE,CE,report.md Q1 narrative and Table 1; pairwise CE vs RLCD only,Underconfidence
+Civil Comments,RLCD,RLCD,report.md Q1 narrative and Table 1; pairwise CE vs RLCD only,Underconfidence
+Measuring Hate Speech,RLCD,RLCD,report.md Q1 narrative and Table 1; pairwise CE vs RLCD only,Underconfidence

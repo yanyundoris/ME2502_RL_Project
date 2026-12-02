@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="396pt" height="183.6pt" viewBox="0 0 396 183.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-01T07:40:11.363110</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 183.6 
+L 396 183.6 
+L 396 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 81.18 143.208 
+L 310.86 143.208 
+L 310.86 29.376 
+L 81.18 29.376 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 81.18 114.75 
+L 310.86 114.75 
+L 310.86 143.208 
+L 81.18 143.208 
+z
+" clip-path="url(#p5ba561385f)" style="fill: #f4f6f8; stroke: #f4f6f8; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 100.550602 143.208 
+L 100.550602 29.376 
+" clip-path="url(#p5ba561385f)" style="fill: none; stroke: #d9dee3; stroke-width: 0.55; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m3adcaaf196" d="M 0 0 
+L 0 3 
+" style="stroke: #30363d; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m3adcaaf196" x="100.550602" y="143.208" style="fill: #30363d; stroke: #30363d; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 8px; font-family: 'Arimo'; text-anchor: middle; fill: #30363d" x="100.550602" y="154.0055" transform="rotate(-0 100.550602 154.0055)">−20</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 155.895181 143.208 
+L 155.895181 29.376 
+" clip-path="url(#p5ba561385f)" style="fill: none; stroke: #d9dee3; stroke-width: 0.55; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m3adcaaf196" x="155.895181" y="143.208" style="fill: #30363d; stroke: #30363d; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 8px; font-family: 'Arimo'; text-anchor: middle; fill: #30363d" x="155.895181" y="154.0055" transform="rotate(-0 155.895181 154.0055)">0</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 211.239759 143.208 
+L 211.239759 29.376 
+" clip-path="url(#p5ba561385f)" style="fill: none; stroke: #d9dee3; stroke-width: 0.55; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m3adcaaf196" x="211.239759" y="143.208" style="fill: #30363d; stroke: #30363d; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 8px; font-family: 'Arimo'; text-anchor: middle; fill: #30363d" x="211.239759" y="154.0055" transform="rotate(-0 211.239759 154.0055)">20</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 266.584337 143.208 
+L 266.584337 29.376 
+" clip-path="url(#p5ba561385f)" style="fill: none; stroke: #d9dee3; stroke-width: 0.55; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m3adcaaf196" x="266.584337" y="143.208" style="fill: #30363d; stroke: #30363d; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 8px; font-family: 'Arimo'; text-anchor: middle; fill: #30363d" x="266.584337" y="154.0055" transform="rotate(-0 266.584337 154.0055)">40</text>
+     </g>
+    </g>
+    <g id="text_5">
+     <!-- $\Delta$ soft Brier vs. stopped SFT ($\times10^{-3}$) -->
+     <g style="fill: #30363d" transform="translate(125.2575 167.4005)">
+      <text>
+       <tspan x="0" y="-0.873438" style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #30363d">Δ</tspan>
+       <tspan x="111.624756" y="-0.873438" style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #30363d">×</tspan>
+       <tspan x="118.746826" y="-0.873438" style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #30363d">1</tspan>
+       <tspan x="124.154785" y="-0.873438" style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #30363d">0</tspan>
+       <tspan x="5.814697" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d"> </tspan>
+       <tspan x="8.17627" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d">s</tspan>
+       <tspan x="12.42627" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d">o</tspan>
+       <tspan x="17.153564" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d">f</tspan>
+       <tspan x="19.515137" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d">t</tspan>
+       <tspan x="21.876709" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d"> </tspan>
+       <tspan x="24.238281" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d">B</tspan>
+       <tspan x="29.907715" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d">r</tspan>
+       <tspan x="32.738281" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d">i</tspan>
+       <tspan x="34.626709" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d">e</tspan>
+       <tspan x="39.354004" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d">r</tspan>
+       <tspan x="42.18457" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d"> </tspan>
+       <tspan x="44.546143" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d">v</tspan>
+       <tspan x="48.796143" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d">s</tspan>
+       <tspan x="53.046143" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d">.</tspan>
+       <tspan x="55.407715" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d"> </tspan>
+       <tspan x="57.769287" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d">s</tspan>
+       <tspan x="62.019287" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d">t</tspan>
+       <tspan x="64.380859" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d">o</tspan>
+       <tspan x="69.108154" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d">p</tspan>
+       <tspan x="73.835449" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d">p</tspan>
+       <tspan x="78.562744" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d">e</tspan>
+       <tspan x="83.290039" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d">d</tspan>
+       <tspan x="88.017334" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d"> </tspan>
+       <tspan x="90.378906" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d">S</tspan>
+       <tspan x="96.04834" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d">F</tspan>
+       <tspan x="101.240479" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d">T</tspan>
+       <tspan x="106.432617" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d"> </tspan>
+       <tspan x="108.794189" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d">(</tspan>
+       <tspan x="138.665991" y="-0.873438" style="font-size: 8.5px; font-family: 'Arimo'; fill: #30363d">)</tspan>
+       <tspan x="129.648877" y="-4.31875" style="font-size: 5.95px; font-family: 'DejaVu Sans'; fill: #30363d">−</tspan>
+       <tspan x="134.634326" y="-4.31875" style="font-size: 5.95px; font-family: 'DejaVu Sans'; fill: #30363d">3</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_9"/>
+     <g id="text_6">
+      <text style="font-size: 8.3px; font-family: 'Arimo'; text-anchor: end; fill: #30363d" x="76.18" y="46.612453" transform="rotate(-0 76.18 46.612453)">Typed</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_10"/>
+     <g id="text_7">
+      <text style="font-size: 8.3px; font-family: 'Arimo'; text-anchor: end; fill: #30363d" x="76.18" y="75.070453" transform="rotate(-0 76.18 75.070453)">jev-bench</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_11"/>
+     <g id="text_8">
+      <text style="font-size: 8.3px; font-family: 'Arimo'; text-anchor: end; fill: #30363d" x="76.18" y="103.528453" transform="rotate(-0 76.18 103.528453)">JevAlt</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_12"/>
+     <g id="text_9">
+      <text style="font-size: 8.3px; font-family: 'Arimo'; text-anchor: end; fill: #30363d" x="76.18" y="131.986453" transform="rotate(-0 76.18 131.986453)">S1-Arena</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_13">
+    <path d="M 123.518602 38.48256 
+L 127.946169 48.72744 
+" clip-path="url(#p5ba561385f)" style="fill: none; stroke: #d9dee3; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_14">
+    <path d="M 131.001189 66.94056 
+L 114.101722 77.18544 
+" clip-path="url(#p5ba561385f)" style="fill: none; stroke: #d9dee3; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_15">
+    <path d="M 137.606565 95.39856 
+L 146.519809 105.64344 
+" clip-path="url(#p5ba561385f)" style="fill: none; stroke: #d9dee3; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_16">
+    <path d="M 273.311471 123.85656 
+L 249.618457 134.10144 
+" clip-path="url(#p5ba561385f)" style="fill: none; stroke: #d9dee3; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_17">
+    <path d="M 155.895181 143.208 
+L 155.895181 29.376 
+" clip-path="url(#p5ba561385f)" style="fill: none; stroke: #7f7f7f; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 81.18 143.208 
+L 310.86 143.208 
+" style="fill: none; stroke: #7f7f7f; stroke-width: 0.65; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m5fa9f01cf1" d="M 0 2.692582 
+C 0.714081 2.692582 1.399012 2.408875 1.903943 1.903943 
+C 2.408875 1.399012 2.692582 0.714081 2.692582 0 
+C 2.692582 -0.714081 2.408875 -1.399012 1.903943 -1.903943 
+C 1.399012 -2.408875 0.714081 -2.692582 0 -2.692582 
+C -0.714081 -2.692582 -1.399012 -2.408875 -1.903943 -1.903943 
+C -2.408875 -1.399012 -2.692582 -0.714081 -2.692582 0 
+C -2.692582 0.714081 -2.408875 1.399012 -1.903943 1.903943 
+C -1.399012 2.408875 -0.714081 2.692582 0 2.692582 
+z
+" style="stroke: #ffffff; stroke-width: 0.4"/>
+    </defs>
+    <g clip-path="url(#p5ba561385f)">
+     <use xlink:href="#m5fa9f01cf1" x="123.518602" y="38.48256" style="fill: #0072b2; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8px; font-family: 'Arimo'; text-anchor: end; fill: #30363d" x="119.518602" y="40.55131" transform="rotate(-0 119.518602 40.55131)">−11.70</text>
+   </g>
+   <g id="PathCollection_2">
+    <defs>
+     <path id="m6bebf36e59" d="M 0 2.692582 
+C 0.714081 2.692582 1.399012 2.408875 1.903943 1.903943 
+C 2.408875 1.399012 2.692582 0.714081 2.692582 0 
+C 2.692582 -0.714081 2.408875 -1.399012 1.903943 -1.903943 
+C 1.399012 -2.408875 0.714081 -2.692582 0 -2.692582 
+C -0.714081 -2.692582 -1.399012 -2.408875 -1.903943 -1.903943 
+C -2.408875 -1.399012 -2.692582 -0.714081 -2.692582 0 
+C -2.692582 0.714081 -2.408875 1.399012 -1.903943 1.903943 
+C -1.399012 2.408875 -0.714081 2.692582 0 2.692582 
+z
+" style="stroke: #ffffff; stroke-width: 0.4"/>
+    </defs>
+    <g clip-path="url(#p5ba561385f)">
+     <use xlink:href="#m6bebf36e59" x="127.946169" y="48.72744" style="fill: #e69f00; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 8px; font-family: 'Arimo'; text-anchor: end; fill: #30363d" x="123.946169" y="50.79619" transform="rotate(-0 123.946169 50.79619)">−10.10</text>
+   </g>
+   <g id="PathCollection_3">
+    <g clip-path="url(#p5ba561385f)">
+     <use xlink:href="#m5fa9f01cf1" x="131.001189" y="66.94056" style="fill: #0072b2; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 8px; font-family: 'Arimo'; text-anchor: end; fill: #30363d" x="127.001189" y="69.00931" transform="rotate(-0 127.001189 69.00931)">−9.00</text>
+   </g>
+   <g id="PathCollection_4">
+    <g clip-path="url(#p5ba561385f)">
+     <use xlink:href="#m6bebf36e59" x="114.101722" y="77.18544" style="fill: #e69f00; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 8px; font-family: 'Arimo'; text-anchor: end; fill: #30363d" x="110.101722" y="79.25419" transform="rotate(-0 110.101722 79.25419)">−15.10</text>
+   </g>
+   <g id="PathCollection_5">
+    <g clip-path="url(#p5ba561385f)">
+     <use xlink:href="#m5fa9f01cf1" x="137.606565" y="95.39856" style="fill: #0072b2; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 8px; font-family: 'Arimo'; text-anchor: end; fill: #30363d" x="133.606565" y="97.46731" transform="rotate(-0 133.606565 97.46731)">−6.61</text>
+   </g>
+   <g id="PathCollection_6">
+    <g clip-path="url(#p5ba561385f)">
+     <use xlink:href="#m6bebf36e59" x="146.519809" y="105.64344" style="fill: #e69f00; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8px; font-family: 'Arimo'; text-anchor: end; fill: #30363d" x="142.519809" y="107.71219" transform="rotate(-0 142.519809 107.71219)">−3.39</text>
+   </g>
+   <g id="PathCollection_7">
+    <g clip-path="url(#p5ba561385f)">
+     <use xlink:href="#m5fa9f01cf1" x="273.311471" y="123.85656" style="fill: #0072b2; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 8px; font-family: 'Arimo'; text-anchor: start; fill: #30363d" x="277.311471" y="125.92531" transform="rotate(-0 277.311471 125.92531)">+42.43</text>
+   </g>
+   <g id="PathCollection_8">
+    <g clip-path="url(#p5ba561385f)">
+     <use xlink:href="#m6bebf36e59" x="249.618457" y="134.10144" style="fill: #e69f00; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 8px; font-family: 'Arimo'; text-anchor: start; fill: #30363d" x="253.618457" y="136.17019" transform="rotate(-0 253.618457 136.17019)">+33.87</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 8px; font-family: 'Arimo'; text-anchor: start; fill: #7f7f7f" x="84.6252" y="27.09936" transform="rotate(-0 84.6252 27.09936)">Improvement</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 8px; font-family: 'Arimo'; text-anchor: end; fill: #7f7f7f" x="307.4148" y="27.09936" transform="rotate(-0 307.4148 27.09936)">Degradation</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Arimo'; text-anchor: start; fill: #30363d" x="81.18" y="16.376" transform="rotate(-0 81.18 16.376)">(a)  Continuation relative to stopped SFT</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 322.74 114.75 
+L 382.14 114.75 
+L 382.14 143.208 
+L 322.74 143.208 
+z
+" clip-path="url(#p2eaf06cfd6)" style="fill: #f4f6f8; stroke: #f4f6f8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Arimo'; text-anchor: middle; fill: #30363d" x="352.44" y="16.28532" transform="rotate(-0 352.44 16.28532)">(b)  RLCD − CE</text>
+   </g>
+   <g id="text_22">
+    <!-- ($\times10^{-3}$) -->
+    <g style="fill: #7f7f7f" transform="translate(337.04 27.66852)">
+     <text>
+      <tspan x="0" y="-0.78125" style="font-size: 8px; font-family: 'Arimo'; fill: #7f7f7f">(</tspan>
+      <tspan x="28.097266" y="-0.78125" style="font-size: 8px; font-family: 'Arimo'; fill: #7f7f7f">)</tspan>
+      <tspan x="2.664062" y="-0.78125" style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #7f7f7f">×</tspan>
+      <tspan x="9.367188" y="-0.78125" style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #7f7f7f">1</tspan>
+      <tspan x="14.457031" y="-0.78125" style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #7f7f7f">0</tspan>
+      <tspan x="19.623438" y="-3.84375" style="font-size: 5.6px; font-family: 'DejaVu Sans'; fill: #7f7f7f">−</tspan>
+      <tspan x="24.315625" y="-3.84375" style="font-size: 5.6px; font-family: 'DejaVu Sans'; fill: #7f7f7f">3</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Arimo'; text-anchor: middle; fill: #0072b2" x="352.44" y="45.932344" transform="rotate(-0 352.44 45.932344)">+1.60</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Arimo'; text-anchor: middle; fill: #e69f00" x="352.44" y="74.390344" transform="rotate(-0 352.44 74.390344)">−6.11</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Arimo'; text-anchor: middle; fill: #0072b2" x="352.44" y="102.848344" transform="rotate(-0 352.44 102.848344)">+3.22</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Arimo'; text-anchor: middle; fill: #e69f00" x="352.44" y="131.306344" transform="rotate(-0 352.44 131.306344)">−8.56</text>
+   </g>
+  </g>
+  <g id="legend_1">
+   <g id="line2d_18">
+    <defs>
+     <path id="mead7a7b22e" d="M 0 2.6 
+L 0 -2.6 
+" style="stroke: #7f7f7f"/>
+    </defs>
+    <g>
+     <use xlink:href="#mead7a7b22e" x="95.585844" y="172.9945" style="fill: #7f7f7f; stroke: #7f7f7f"/>
+    </g>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 8.2px; font-family: 'Arimo'; text-anchor: start; fill: #30363d" x="106.655844" y="175.8645" transform="rotate(-0 106.655844 175.8645)">Stopped SFT (zero)</text>
+   </g>
+   <g id="line2d_19">
+    <defs>
+     <path id="m677ce3226a" d="M 0 2.6 
+C 0.689528 2.6 1.350908 2.326048 1.838478 1.838478 
+C 2.326048 1.350908 2.6 0.689528 2.6 0 
+C 2.6 -0.689528 2.326048 -1.350908 1.838478 -1.838478 
+C 1.350908 -2.326048 0.689528 -2.6 0 -2.6 
+C -0.689528 -2.6 -1.350908 -2.326048 -1.838478 -1.838478 
+C -2.326048 -1.350908 -2.6 -0.689528 -2.6 0 
+C -2.6 0.689528 -2.326048 1.350908 -1.838478 1.838478 
+C -1.350908 2.326048 -0.689528 2.6 0 2.6 
+z
+" style="stroke: #0072b2"/>
+    </defs>
+    <g>
+     <use xlink:href="#m677ce3226a" x="195.876969" y="172.9945" style="fill: #0072b2; stroke: #0072b2"/>
+    </g>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 8.2px; font-family: 'Arimo'; text-anchor: start; fill: #30363d" x="206.946969" y="175.8645" transform="rotate(-0 206.946969 175.8645)">Continued CE</text>
+   </g>
+   <g id="line2d_20">
+    <defs>
+     <path id="me321a5c96f" d="M 0 2.6 
+C 0.689528 2.6 1.350908 2.326048 1.838478 1.838478 
+C 2.326048 1.350908 2.6 0.689528 2.6 0 
+C 2.6 -0.689528 2.326048 -1.350908 1.838478 -1.838478 
+C 1.350908 -2.326048 0.689528 -2.6 0 -2.6 
+C -0.689528 -2.6 -1.350908 -2.326048 -1.838478 -1.838478 
+C -2.326048 -1.350908 -2.6 -0.689528 -2.6 0 
+C -2.6 0.689528 -2.326048 1.350908 -1.838478 1.838478 
+C -1.350908 2.326048 -0.689528 2.6 0 2.6 
+z
+" style="stroke: #e69f00"/>
+    </defs>
+    <g>
+     <use xlink:href="#me321a5c96f" x="275.218375" y="172.9945" style="fill: #e69f00; stroke: #e69f00"/>
+    </g>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 8.2px; font-family: 'Arimo'; text-anchor: start; fill: #30363d" x="286.288375" y="175.8645" transform="rotate(-0 286.288375 175.8645)">RLCD</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p5ba561385f">
+   <rect x="81.18" y="29.376" width="229.68" height="113.832"/>
+  </clipPath>
+  <clipPath id="p2eaf06cfd6">
+   <rect x="322.74" y="29.376" width="59.4" height="113.832"/>
+  </clipPath>
+ </defs>
+</svg>
