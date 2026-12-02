@@ -1,41 +1,50 @@
 # ME2502_RL_Project
 
-ME2502 Reinforcement Learning Course Project
-
-## DecisionRL
-
-**DecisionRL: Enhancing Decision Calibration through Reinforcement Learning**
-研究通过监督微调（SFT）与 Reinforcement Learning for Calibrated Decisions（RLCD）
-改善语言模型的决策准确性和概率校准，探索 ModernBERT、EuroBERT 等编码器骨干及 RLCD 优化策略。
-评估指标包括 Accuracy、Macro F1、Expected Calibration Error（ECE）和 Brier Score。
+ME2502 Reinforcement Learning Course Project — **DecisionRL**
 
 团队成员：Taihua Chen、Yanyun LIU。
+项目研究 RLCD 相对于 SFT 在决策准确性、概率校准和跨基准迁移中的作用。
 
-## 项目提案
+## 报告
 
-- LaTeX 源文件：[materials/rlcd_proposal.tex](materials/rlcd_proposal.tex)
-- 编译后的 PDF：[materials/build/rlcd_proposal.pdf](materials/build/rlcd_proposal.pdf)
+- [Final report 源码](reports/final/main.tex)
+- [Final report PDF](artifacts/reports/ME2502_Final_Report_DecisionRL.pdf)
+- [Proposal 源码](reports/proposal/rlcd_proposal.tex)
+- [Proposal PDF](artifacts/reports/ME2502_Project_Proposal_DecisionRL.pdf)
+- [编译、Overleaf 与图表重绘说明](reports/README.md)
 
-## LaTeX 编译
+## 项目结构
 
-使用 [Tectonic](https://tectonic-typesetting.github.io/book/latest/installation/)，
-首次编译会联网下载所需的 TeX 宏包，后续复用本机缓存。macOS 可通过 Homebrew 安装：
-
-```sh
-brew install tectonic
+```text
+reports/
+  final/         Final report 的完整 Overleaf 项目、图表及其来源
+  proposal/      Proposal 源码及学院 logo
+src/             模型、训练、数据处理和评估代码（预留）
+configs/         实验配置（预留）
+data/
+  raw/           原始数据（内容不提交）
+  processed/     清洗和转换后的数据（内容不提交）
+  external/      外部基准数据（内容不提交）
+results/         可提交的实验汇总指标、分析与结果图（预留）
+artifacts/
+  reports/       可直接提交/发送的报告 PDF
+build/           编译日志、中间文件及旧的本地产物（不提交）
 ```
 
-在项目根目录执行：
+当前仓库包含报告和报告配套绘图脚本；`src/`、`configs/`、`data/`、`results/`
+已留好位置，尚未导入完整训练代码或实验数据。
+
+## 本地编译
+
+需要 `pdflatex`、`bibtex`、`latexmk`，以及标准 LaTeX 宏包。
+可使用 TeX Live / MacTeX；本机已配置这些工具。
 
 ```sh
-mkdir -p materials/build
-tectonic --synctex --keep-logs --outdir materials/build materials/rlcd_proposal.tex
+make report       # 编译 final report
+make proposal     # 编译 proposal
+make pdf          # 编译两份文档
 ```
 
-输出为 `materials/build/rlcd_proposal.pdf`，编译日志为同目录下的 `rlcd_proposal.log`。
-修改源文件后重新运行上述命令即可更新 PDF。
-
-## 文件跟踪规则
-
-除已跟踪的 README 和 `.gitignore` 外，仓库只新增 `.tex` 与 `.pdf` 文件。
-编译日志、SyncTeX 文件和本地编辑器配置会被忽略。
+报告支持文件（`.sty`、`.bib`、图表源文件和脚本）与代码/配置均纳入 Git。
+原始 ZIP、本地缓存、LaTeX 中间文件、数据目录内容和模型权重默认忽略。
+`reports/final/main.bbl` 是原 Overleaf 包附带的参考文献快照，作为明确例外保留。
