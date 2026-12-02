@@ -1,0 +1,97 @@
+{
+  "local_scripts": [
+    {
+      "source": "/Users/yanyunliu/project/analyze_labels.py",
+      "destination": "src/decisionrl/data/analyze_labels.py",
+      "sha256": "d753ed13e96b123027d545180e99b94dcc21f1477359a6ad3144bee6c9b4f890"
+    },
+    {
+      "source": "/Users/yanyunliu/project/convert_decisions.py",
+      "destination": "src/decisionrl/data/convert_decisions.py",
+      "sha256": "ad3af4b8c76c7cb21a3c7cebe73a8d4f7fc6dceae833be8f2e9b10804890c209"
+    },
+    {
+      "source": "/Users/yanyunliu/project/convert_to_jsonl.py",
+      "destination": "src/decisionrl/data/convert_to_jsonl.py",
+      "sha256": "4e3c8c56bd3c39e71c5285647ab33cba4d2b80d49c2efed92b60eedd4f520e08"
+    },
+    {
+      "source": "/Users/yanyunliu/project/count_decisions.py",
+      "destination": "src/decisionrl/data/count_decisions.py",
+      "sha256": "4e013254b082408be09370f941a4bb3ac71bdd2965cc47982a55835e944e82dc"
+    },
+    {
+      "source": "/Users/yanyunliu/project/download_datasets.py",
+      "destination": "src/decisionrl/data/download_datasets.py",
+      "sha256": "eb20c22319bbf6e3c5d090b95e483b7a79e3d76f60821a561fcb0149908b5987"
+    },
+    {
+      "source": "/Users/yanyunliu/project/merge_sample.py",
+      "destination": "src/decisionrl/data/merge_sample.py",
+      "sha256": "44b73632d4adb21cb6b199f0ab3e47356549382cb68638d9c746be79dc0e6eb1"
+    },
+    {
+      "source": "/Users/yanyunliu/project/sample_decisions.py",
+      "destination": "src/decisionrl/data/sample_decisions.py",
+      "sha256": "c37400fc3740882806f6d2e63187ab97bf3984168438936fb3fa1eec3256845f"
+    },
+    {
+      "source": "/Users/yanyunliu/project/validate_jsonl.py",
+      "destination": "src/decisionrl/data/validate_jsonl.py",
+      "sha256": "7b23218ef2707c5dfc962a662dcbc3b68bf701e8310088d67e848642bf15f267"
+    },
+    {
+      "source": "/Users/yanyunliu/project/benchmark/convert_softlabels_to_jsonl.py",
+      "destination": "src/decisionrl/data/convert_softlabels_to_jsonl.py",
+      "sha256": "c8c1cb13f1c2fc470e9e09700b11bcd06efc79785472cdb664caa51dc8d545f3"
+    },
+    {
+      "source": "/Users/yanyunliu/project/benchmark/extract_minojev_sys1cal_softlabels.py",
+      "destination": "src/decisionrl/data/extract_minojev_sys1cal_softlabels.py",
+      "sha256": "d3f63d179e0eab5aad87cebb327a8b49f72b407952490ee3d51f2f16a04231b3"
+    },
+    {
+      "source": "/Users/yanyunliu/project/benchmark/extract_opendecisions_jevalt_softlabels.py",
+      "destination": "src/decisionrl/data/extract_opendecisions_jevalt_softlabels.py",
+      "sha256": "ac38f761e1cc96aa14f0ab7aaa3f292b335d9cf30c2464acb93175f52a084d9a"
+    },
+    {
+      "source": "/Users/yanyunliu/project/benchmark/extract_s1_jev_softlabels.py",
+      "destination": "src/decisionrl/data/extract_s1_jev_softlabels.py",
+      "sha256": "dabd0cf5f603a06e4866fee19b47dde8c6758b114789c82f1e670dbdea870aa6"
+    },
+    {
+      "source": "/Users/yanyunliu/project/benchmark/validate_softlabel_delivery.py",
+      "destination": "src/decisionrl/data/validate_softlabel_delivery.py",
+      "sha256": "a9b2f47e6f83b284c34c49e1124e46552863f0508e24e2fbd0dc46894f6a9cb3"
+    },
+    {
+      "source": "/Users/yanyunliu/project/benchmark/verify_genuine_soft.py",
+      "destination": "src/decisionrl/data/verify_genuine_soft.py",
+      "sha256": "115e33c5bc86914b1678dcdf66ae1df90fe04f1fde307b170d685e99bca21ab3"
+    }
+  ],
+  "remote_scripts": [
+    {
+      "source": "slai:/data/260010215/project/preprocess/convert_to_jsonl.py",
+      "sha256": "4e3c8c56bd3c39e71c5285647ab33cba4d2b80d49c2efed92b60eedd4f520e08",
+      "matches_local": true
+    },
+    {
+      "source": "slai:/data/260010215/project/preprocess/merge_sample.py",
+      "sha256": "9fad85fccd09d8d005847a5f21fc64429f053e9a322cd19523c62d13ede41ff3",
+      "matches_local": false
+    },
+    {
+      "source": "slai:/data/260010215/project/preprocess/sample_decisions.py",
+      "sha256": "c37400fc3740882806f6d2e63187ab97bf3984168438936fb3fa1eec3256845f",
+      "matches_local": true
+    },
+    {
+      "source": "slai:/data/260010215/project/preprocess/validate_jsonl.py",
+      "sha256": "b333138ceb57e423be5596fa8cf628f83c63e5f6df1d1ed9d4a24050744b8805",
+      "matches_local": false
+    }
+  ],
+  "note": "Local validation and merge scripts are newer; local copies are the import baseline. No datasets copied."
+}
