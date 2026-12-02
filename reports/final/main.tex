@@ -37,6 +37,15 @@
 \usepackage{url}
 \ifofficialiclr\else\usepackage[round,authoryear]{natbib}\fi
 \usepackage[hidelinks]{hyperref}
+% GitHub mark: https://brand.github.com/foundations/logo
+\newcommand{\projectcodelink}{%
+  \par\vspace{4pt}%
+  {\centering
+    \href{https://github.com/yanyundoris/ME2502_RL_Project}{%
+      \raisebox{-0.12em}{\includegraphics[height=0.95em]{assets/github-mark.pdf}}%
+      \hspace{0.45em}\textcolor{MethodCE}{\nolinkurl{github.com/yanyundoris/ME2502_RL_Project}}}%
+    \par}%
+}
 \usepackage{caption}
 \usepackage{placeins}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
