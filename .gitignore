@@ -1,6 +1,7 @@
 # Local system/editor files and secrets
 .DS_Store
 .idea/
+.vscode/
 .env
 .env.*
 !.env.example
