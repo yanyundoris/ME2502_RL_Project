@@ -3,7 +3,7 @@
 团队成员：Taihua Chen、Yanyun LIU。
 
 DecisionRL 研究 RLCD 相对于 SFT 在决策准确性、概率校准和跨基准迁移中的作用。
-仓库包含课程报告、图表源文件以及数据下载、预处理和汇总工具。
+仓库包含课程报告、图表源文件、数据准备工具，以及 Taihua Chen 的 SFT/RLCD 训练代码。
 
 ## 文档
 
@@ -11,12 +11,14 @@ DecisionRL 研究 RLCD 相对于 SFT 在决策准确性、概率校准和跨基�
 - [Proposal PDF](artifacts/reports/ME2502_Project_Proposal_DecisionRL.pdf) · [LaTeX 源码](reports/proposal/rlcd_proposal.tex)
 - [报告编译与图表重绘](reports/README.md)
 - [数据下载、预处理与汇总](docs/data_preparation/README.md)
+- [Taihua Chen 的 SFT/RLCD 训练代码](docs/training/README.md)
 
 ## 目录
 
 ```text
 reports/          Final report、Proposal 及配套图表
 src/decisionrl/   Python 项目代码
+third_party/      Taihua Chen 的 Laya 训练源码及依赖
 configs/          模型、数据、训练和评估配置
 data/            原始数据、处理结果和外部基准
 results/          实验指标、分析和结果图

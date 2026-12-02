@@ -58,3 +58,4 @@ tmp/
 .cache/
 wandb/
 /results/runs/
+/configs/training/local/
