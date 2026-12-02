@@ -1,10 +1,15 @@
 # 数据目录
 
-- `raw/`：原始数据，保留来源内容。
-- `processed/`：清洗、转换和划分后的训练/评估数据。
-- `external/`：外部基准或第三方数据。
+| 目录 | 内容 |
+|---|---|
+| `raw/classification/` | 分类数据源 CSV |
+| `raw/decisions/` | 决策类原始文件 |
+| `raw/benchmarks/` | 软标签基准原始文件 |
+| `processed/` | JSONL、抽样、合并和软标签处理结果 |
+| `external/` | 其他外部基准 |
 
-三个目录均已预留；数据内容默认被 Git 忽略，`.gitkeep` 用于保留目录。
-后续在此记录数据来源、版本、下载/清洗命令和划分规则。
-当前下载与处理路径、来源和阶段命令见 [数据流程说明](../docs/data_preparation/README.md)。
-报告工作包自带的小型结果 CSV 是图表依据，保留在 `reports/final/` 并纳入 Git。
+数据工具默认使用本目录，可通过 `--data-root` 或 `DECISIONRL_DATA_ROOT` 切换位置。
+`raw/`、`processed/` 和 `external/` 的数据内容由 `.gitignore` 管理。
+
+下载来源、阶段命令和输出路径见[数据流程说明](../docs/data_preparation/README.md)。
+报告绘图使用的结果 CSV 位于 `reports/final/`。
