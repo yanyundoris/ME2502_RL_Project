@@ -1,0 +1,241 @@
+{
+  "repository": "Private source provided by Taihua Chen",
+  "commit": "79e2bd2b15fb69791d20e25ae69084e658697e28",
+  "branch": "main",
+  "contributor": "Taihua Chen",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "path": "laya/__init__.py",
+      "sha256": "4b457d4a5965ef0ecfe875ebf64a8f2a78dd460b38e0873cfa1437e6851ec31c"
+    },
+    {
+      "path": "laya/_agreement.py",
+      "sha256": "3e8e963f1afa9b476f03567044f60b52e35ab8f2c187fe721a7f37ae167fcb2e"
+    },
+    {
+      "path": "laya/_compile.py",
+      "sha256": "487cbd1550ef180ece7ec948b99d34eb280930b16f889a5c5b2c4621000a5ede"
+    },
+    {
+      "path": "laya/_eval_policy.py",
+      "sha256": "9788b90c673f20ba1c635169d572fac260eb92f8755b88a5c226421f81078f6c"
+    },
+    {
+      "path": "laya/agent.py",
+      "sha256": "dcf55290624278af9354ce89dccd221cf9a8175f1a589fa3d3f260c2e8183186"
+    },
+    {
+      "path": "laya/backends/__init__.py",
+      "sha256": "eeb6fe0e55f41ccd0470f47b172a20fe7c8c92b0371e5bc28c65aa90445690c7"
+    },
+    {
+      "path": "laya/backends/base.py",
+      "sha256": "840783491d33f6b4d66507278c2fd3d2b90b69d4a87da6bb6ff89c8c281d6d28"
+    },
+    {
+      "path": "laya/backends/compile.py",
+      "sha256": "8f23429302b1f707a37e240ed1d59413e1e13c3cf51d52da6511be3d5f4dc27f"
+    },
+    {
+      "path": "laya/backends/eager.py",
+      "sha256": "c124f6c8a7062fc30a7368f8cc6c0027ce162316e54fe957330fd26e2efddb34"
+    },
+    {
+      "path": "laya/backends/tilelang.py",
+      "sha256": "ec039de76453d15a045cf3dfdc89df6a67e6c1e5eaeb5c389073d4cfd9ea0786"
+    },
+    {
+      "path": "laya/calibrate.py",
+      "sha256": "3cd5816199d36d2d21fc01a8ba81fd4961e5ef109673b542394a4c12ebd65832"
+    },
+    {
+      "path": "laya/cli.py",
+      "sha256": "e1ec56111707a5931bbe4150a46efb45389ebd626fc842aa692d87720f71d6ce"
+    },
+    {
+      "path": "laya/common.py",
+      "sha256": "9ae5d21cbfc6e637f6e7570a418ac4cb35150943ac247f5f9219e6fca2424786"
+    },
+    {
+      "path": "laya/confidence.py",
+      "sha256": "402c08112d837417417ecbf0ab88299b8f7ffa96215b71410530ed38bf8bb7ef"
+    },
+    {
+      "path": "laya/email.py",
+      "sha256": "2b48bfd37a84aff96d062239695809df782748d2a1d062b9bc5325cfce1249ea"
+    },
+    {
+      "path": "laya/eurobert.py",
+      "sha256": "d1a642265853a9ad25abed18b2df32fe7eac17a90fc8e23daea6f086f4a7d671"
+    },
+    {
+      "path": "laya/evals.py",
+      "sha256": "ba5d1ce8fefc4488ea559ac75bc6b754645fb71aeaf7285288971af18daad36a"
+    },
+    {
+      "path": "laya/evals_cli.py",
+      "sha256": "a69e464595ec78cb382a6871cad69f9bde33419a10e60fde6906c986378633ef"
+    },
+    {
+      "path": "laya/evals_shortlist.py",
+      "sha256": "c759cf291c98fd46374844488eb1ed311c3c8e326238c2cddcf1046626c6499f"
+    },
+    {
+      "path": "laya/evals_tournament.py",
+      "sha256": "2b80993039fb35aefe902ee1de05c3c2bce7a4e01f9fc9b77d18a6ccd9259e8e"
+    },
+    {
+      "path": "laya/evidence.py",
+      "sha256": "071df6c8feea9066d180a167167af321afaea2dc6559eb2607679d0347304cbc"
+    },
+    {
+      "path": "laya/fast.py",
+      "sha256": "df722a500cf0074ba01e67fccd510cc1c279c2851594100c7c4ba5755ad08b9c"
+    },
+    {
+      "path": "laya/hooks.py",
+      "sha256": "78b29b52c72a17694f82c7b48da7e700086c8b2fa79dfe726a509c96a63b9a29"
+    },
+    {
+      "path": "laya/lang.py",
+      "sha256": "7800e75f61f4b6816a9038f1289ff944e4a360422b858a9a20c000ce7dd02c0f"
+    },
+    {
+      "path": "laya/presets.py",
+      "sha256": "40d91d74f5bd585b40f70c34c95cb4fe2aec83a85cfdb93e4c623a5d904defa3"
+    },
+    {
+      "path": "laya/revisions.py",
+      "sha256": "271f1139bb2809ac3921e1478ad30c69a055d96a34d0d45123d21795a39fdc83"
+    },
+    {
+      "path": "laya/router.py",
+      "sha256": "ecf30c8dd174be65c770370da40e003a7deac7694ad1751cdca7ee7a3bcf9fe0"
+    },
+    {
+      "path": "laya/shortlist.py",
+      "sha256": "4e05598d0fbdaaf428453fe2bddd03c1a710b968a14aad3e4c8990762651eca2"
+    },
+    {
+      "path": "laya/structured.py",
+      "sha256": "48cbcc7585268be9d9aca028f44b24fad0ca165f7c88849881924ac469c53658"
+    },
+    {
+      "path": "laya/tl_kernels.py",
+      "sha256": "0fe67c43a066fc9be3bd7136b562c6cb41806e4601136d0da656d35fff20b3f0"
+    },
+    {
+      "path": "laya/train.py",
+      "sha256": "b51dad6743063d6eafa4140ed71756924f342d5f84994896297831651e6347a7"
+    },
+    {
+      "path": "laya/train_cli.py",
+      "sha256": "f82271c2a1d9f0d7a63081e5ab60bc8ce18896dff9ff85ea68219330b7b8df1a"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "f7a2055a0240c74cfc8394d5620e5484790e13b990495f53c837b952cb105961"
+    },
+    {
+      "path": "research/training/eurobert/capture.py",
+      "sha256": "10ebd87ace9f5fbdaf2da69fc5a34a12e19770aac3600eef875ee06dd9a95569"
+    },
+    {
+      "path": "research/training/eurobert/configs/ce2_config.json",
+      "sha256": "b42f446b7942dcab1726e3cea7b694bc63b837926d7f8eb3e763e5181378dab2"
+    },
+    {
+      "path": "research/training/eurobert/configs/data_mix_rlcd_softlabel_v1.yaml",
+      "sha256": "6a9d222caee7b34e2ad0d2dc9f11c15ba523b418b0da8b884eb2383a04cef1e6"
+    },
+    {
+      "path": "research/training/eurobert/configs/data_mix_rlcd_softlabel_v2.yaml",
+      "sha256": "7ae33b6cf33c3811f7afad5f7be9a4e3e0960a1dea3a4fbc2c4ae0f00537b049"
+    },
+    {
+      "path": "research/training/eurobert/configs/data_mix_rlcd_softlabel_v3.yaml",
+      "sha256": "003da0d7c391886799ca2b08f2edc339850b6a8c01d9335180e686117a3a44a6"
+    },
+    {
+      "path": "research/training/eurobert/configs/data_mix_softlabel_v4.yaml",
+      "sha256": "b4fc2adb8e917662fbf76e61cadb482de00c1b86d4ed2c69bcaab85055c446f0"
+    },
+    {
+      "path": "research/training/eurobert/configs/data_mix_softlabel_v5.yaml",
+      "sha256": "da6fb8e08a321cc2f1b83098bad9ee911ba2d2f4c7f49b39b95e144a8c39564e"
+    },
+    {
+      "path": "research/training/eurobert/configs/sft1_v5_config.json",
+      "sha256": "d6f489f4b27a319c2e90f397df9931f5f7d043c2a3b469cafe30273daa79392f"
+    },
+    {
+      "path": "research/training/eurobert/data.py",
+      "sha256": "68d94652dbaea80ce387d3a7598fe4372e8bbf1939cbc5fcb34afe4cbef752ce"
+    },
+    {
+      "path": "research/training/eurobert/mixing.py",
+      "sha256": "e8f1769615112c65c3d855bfabecbd6ff743979783e89cd7f3f379f42d76e662"
+    },
+    {
+      "path": "research/training/eurobert/packing.py",
+      "sha256": "a1ac3b21b5da046454011502ed4584858e1be630a72ef3a56a0e9a192cf31b69"
+    },
+    {
+      "path": "research/training/eurobert/requirements.txt",
+      "sha256": "9b3cc3a3dbeced0e2802145ccf0493d15d3fb4ff2fff898de4be03cb47601a4b"
+    },
+    {
+      "path": "research/training/eurobert/runtime.py",
+      "sha256": "c24a2f8c3571f6e7630eb20ad97a24ed4d1ac073bd5c3d0cb250d60066b4d715"
+    },
+    {
+      "path": "research/training/eurobert/scripts/export_ce2.py",
+      "sha256": "dc667ecf76b63f45752d9031ac89ee07b62f1bf0397e28b7578d2cb176fc6658"
+    },
+    {
+      "path": "research/training/eurobert/scripts/train_ce2.py",
+      "sha256": "5a94e8d4ddf51886a9f65466eaf961dd7f1598d647b1d9f05a48faa48366ee91"
+    },
+    {
+      "path": "research/training/eurobert/scripts/train_rlonly.py",
+      "sha256": "34f93b616956857bd0a122e27b61af65295c1841e79a305ab8988dc261ea6c04"
+    },
+    {
+      "path": "research/training/eurobert/tests/test_capture.py",
+      "sha256": "3be1b2643bc0ecbd9cdfa5ee2911070b19562e45b82555fd9c82e045b5787867"
+    },
+    {
+      "path": "research/training/eurobert/tests/test_ce2.py",
+      "sha256": "930f4c4fb55e238ee8f50e656fb554455ecbdb02c47e69930cdcd5e0948d87cf"
+    },
+    {
+      "path": "research/training/eurobert/tests/test_mixing.py",
+      "sha256": "d478e4dffcf92428e23fff0b61822cf6b6c3897c178dd6fc9723978a2e94ba78"
+    },
+    {
+      "path": "research/training/eurobert/tests/test_packing.py",
+      "sha256": "dcd7fae43c4c8247a0d5dc1385bf711342aaac60932f9daf2d387dd7da0ce1e3"
+    },
+    {
+      "path": "research/training/eurobert/tests/test_rl_packing.py",
+      "sha256": "8b403c36d855ad084bcebe97479be13a41c523d2499250a59016f60d666e6e22"
+    },
+    {
+      "path": "research/training/eurobert/tests/test_rlonly.py",
+      "sha256": "13237ba93d2466ae0b26d3eb20b5f470d3caed7923cf47b8446fb05883b6cc18"
+    },
+    {
+      "path": "research/training/eurobert/tests/test_tracking.py",
+      "sha256": "a3fe3b4f9e8c339621121110bd3d1d8bb58de283be079e2ec854385316c4a617"
+    },
+    {
+      "path": "research/training/eurobert/tracking.py",
+      "sha256": "cd801c7c65b000a96580d27603571bdd744cb31d55f39feae202a7c0aad34bcd"
+    }
+  ]
+}

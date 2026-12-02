@@ -1,0 +1,99 @@
+# Per-epoch decision quotas. WANLI is the ChaosNLI task proxy.
+version: e610-softlabel-mix-v4
+root: /aoss-b-data/data/laya/processed
+sampling:
+  unit: decision
+  decisions_per_epoch: 120000
+  seed: 0
+  strategy: shuffled_cycles
+datasets:
+  ag_news:
+    enabled: true
+    weight: 6600
+    path: ag_news/train_items.pt.rows.jsonl
+    decisions: 120000
+    sha256: e2c35452f187560fe3106760b59dca7ad436629c9f3b8b4d5a7354849e58ba3a
+  banking77:
+    enabled: true
+    weight: 10800
+    path: banking77/train_items.pt.rows.jsonl
+    decisions: 10003
+    sha256: 29736882bfe62fe05ce1a406bbf2c1988c9f415d78dddf8459dd68f88493e2fa
+  emotion:
+    enabled: true
+    weight: 12000
+    path: emotion/train_items.pt.rows.jsonl
+    decisions: 18000
+    sha256: 63d3069c47f183ae51a9e9a7b150f949d70d2db271602dc1c5904f9da0645673
+  sms_spam:
+    enabled: true
+    weight: 2400
+    path: sms_spam/train_items.pt.rows.jsonl
+    decisions: 5574
+    sha256: 45b1799a8cb938598fd4a9f95343d9374d9c531908bdc3ec3ea6cbb9c316f77f
+  type_descion:
+    enabled: true
+    weight: 12600
+    path: type_descion/train_items.pt.rows.jsonl
+    decisions: 6000
+    sha256: 6c84f9a369e25a14c5ae47fc567cc86553f56bac128efb48127a94971d77dcc2
+  clinc_oos_plus:
+    enabled: false
+    weight: 0
+    path: clinc_oos_plus/train_items.pt.rows.jsonl
+    decisions: 18350
+    sha256: 1b7c4796e2a498f6e10be8d60442b31b755aa6a3d5fa32cbedcc556dcc93e67a
+  open_jev:
+    enabled: true
+    weight: 21
+    path: open_jev/train_soft.jsonl
+    decisions: 229
+    sha256: d62e48f57555e14378e4cfed9d575798c034f33afbfc665fe64c58d381a7aea6
+  jevalt_en:
+    enabled: true
+    weight: 13000
+    path: e610_softlabel_v4/jevalt_en.jsonl
+    decisions: 30119
+    sha256: b0d89622268cd34e92952f7148f24cef576ff1ea5978abf5ff8146e5855a88ca
+  jevalt_de:
+    enabled: true
+    weight: 13000
+    path: e610_softlabel_v4/jevalt_de.jsonl
+    decisions: 13511
+    sha256: d90c7572587b8f22aa0d9588e6b90ea4f376591e85284d6774d9103e3718ec5a
+  jevalt_tr:
+    enabled: true
+    weight: 13000
+    path: e610_softlabel_v4/jevalt_tr.jsonl
+    decisions: 23202
+    sha256: b9bf004532160d469073f09269f27c8c32e7f0b9482159f1a53409fa3abd259e
+  go_emotions:
+    enabled: true
+    weight: 5000
+    path: e610_softlabel_v4/go_emotions.jsonl
+    decisions: 6875
+    sha256: 936a9dcdf047ab776dc0ecc7d6138b3ff6540626563b40c26c403c39793ffc75
+  civil_comments:
+    enabled: true
+    weight: 5000
+    path: e610_softlabel_v4/civil_comments.jsonl
+    decisions: 2349
+    sha256: 078e68a9882643a34b16088cd078c096c3ad50fef4c88799cb710656bb4be766
+  measuring_hate_speech:
+    enabled: true
+    weight: 5000
+    path: e610_softlabel_v4/measuring_hate_speech.jsonl
+    decisions: 3628
+    sha256: 1c6aa892ced167087cab26b4a594f193f45dd831b579e2d7ad3cfe4a06c204cb
+  wanli:
+    enabled: true
+    weight: 5000
+    path: e610_softlabel_v4/wanli.jsonl
+    decisions: 800
+    sha256: 69b5e721bd1e066ecd91e7d3bfa1a2a4aa90f9934cffe469f0d5a10a39fbd56d
+  minojev_other:
+    enabled: true
+    weight: 16579
+    path: e610_softlabel_v4/minojev_other.jsonl
+    decisions: 19600
+    sha256: 44d302f342c096bb701a38f7a53a813a2b8a056ebe68d094d377e070dce7dc36

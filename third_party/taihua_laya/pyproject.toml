@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "laya"
+version = "0.4.8"
+description = "Fast, non-autoregressive System 1 decision engine with calibrated probabilities"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Convai Innovations" }
+]
+keywords = ["decision-model", "rlcd", "calibration", "system-one", "routing", "guardrails", "moderation", "triage"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.0.0",
+    "transformers>=4.48.0",
+    "safetensors>=0.4.0",
+    "huggingface_hub>=0.20.0",
+    "numpy>=1.20.0",
+]
+
+[tool.setuptools]
+# Explicitly list the Python packages in this mixed research and SDK checkout.
+packages = ["laya", "laya.backends"]
+
+[project.optional-dependencies]
+fast = ["tilelang>=0.1.14"]
+structured = ["pydantic>=2.0.0"]
+
+[project.scripts]
+laya = "laya.cli:main"
+laya-evals = "laya.evals_cli:main"
+laya-train = "laya.train_cli:main"
+
+[project.urls]
+Homepage = "https://huggingface.co/convaiinnovations/laya"
+Demo = "https://huggingface.co/spaces/convaiinnovations/laya-demo"
