@@ -1,0 +1,59 @@
+\section{Future Work: Combining Supervised and Reward-Based Optimization}\label{future-weight-interpolation}
+
+The preceding analysis distinguishes the reference information shared by CE and RLCD from the optimization processes that use it. This raises a complementary question: can the parameter updates obtained through different learning routes be combined to improve probability prediction? An exploratory observation from our earlier experiments motivates studying this question through model merging.
+
+\textbf{Exploratory weight interpolation.} We independently continued training from the same frozen E610-SFT-v1 checkpoint, using a distribution-action GRPO variant (GRPO-B) and direct soft CE. For each seed, we combined the two epoch-3 checkpoints by tensor-wise linear interpolation:
+\[
+\theta_\lambda=(1-\lambda)\theta_{\mathrm{GRPO}}+\lambda\theta_{\mathrm{CE}},
+\qquad \lambda=0.25.
+\]
+The merged checkpoint is a single model, with no additional optimizer updates for the merging step and no ensemble at inference time. Training both parent models is still necessary. This is a separate historical recipe from the matched continuation experiments: although both parents ran for three epochs with 12,000 decisions per epoch, GRPO-B used 1,128 optimizer updates, while CE used 564, with different learning rates. In particular, GRPO-B is not identical to the frozen historical E610-RL-v1 reference.
+
+\begin{table}[!htbp]
+\centering
+\caption{Exploratory weight interpolation with 75\% GRPO-B and 25\% direct CE. Both merged models improve the four reported probability metrics relative to the historical RL-v1 reference. Jev-bench reports the three-source mean. Bold and underlining indicate the best and second-best displayed point estimates, respectively.}
+\label{tab:merge-exploration}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{F{.25}N{.13}N{.15}N{.15}N{.16}N{.16}}
+\toprule
+\tabband
+\textbf{Checkpoint} & \grouphead{3}{.43}{Typed} & \grouphead{2}{.32}{jev-bench} \\
+\tabband
+& ACC $\uparrow$ & ECE $\downarrow$ & Brier $\downarrow$ & ECE $\downarrow$ & Brier $\downarrow$ \\
+\midrule
+\grouprow{6}{Historical reference}
+RL-v1 (3 epochs) & 76.95\% & 0.129300 & 0.056700 & 0.193701 & 0.169482 \\
+\grouprow{6}{Weight interpolation ($\lambda=0.25$)}
+Merge (seed 0) & \textbf{77.45\%} & \textbf{0.125400} & \underline{0.056200} & \textbf{0.189427} & \textbf{0.165017} \\
+Merge (seed 1) & \underline{77.40\%} & \underline{0.126300} & \textbf{0.054800} & \underline{0.192023} & \underline{0.166752} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:merge-exploration} summarizes two positive historical cases. Relative to RL-v1, the seed-0 merge reduces the jev-bench Brier score by 2.63\%, while the seed-1 merge reduces Typed Brier by 3.35\%. Both improve Typed accuracy and satisfy the historical five-percentage-point capability-loss budget for accuracy and applicable macro-F1 across the evaluated benchmarks and sources. The coefficient was selected through test-guided exploration with seed 0 and then kept fixed for a newly trained seed-1 pair evaluated on the same benchmarks. These observations motivate further study, but the available evidence contains selected positive cases, not a complete coefficient sweep or the individual parent scores. It therefore establishes improvement over RL-v1, not superiority to both parents, an optimal mixing coefficient, or a new best result across the main experiments.
+
+\textbf{Why might interpolation work?} Model soups show that fine-tuned models can sometimes be combined in parameter space without increasing inference cost, especially when their weights occupy a compatible low-loss region \citep{r35}. Rewarded soups extend this idea to models optimized for different rewards from a shared initialization \citep{r36}. Our setting differs in that the two branches use supervised and reward-based optimization of probability reports. Since both start from $\theta_0$, their interpolation can be rewritten as
+\[
+\theta_\lambda=\theta_0+(1-\lambda)\Delta_{\mathrm{GRPO}}+\lambda\Delta_{\mathrm{CE}},
+\qquad \Delta_i=\theta_i-\theta_0.
+\]
+This expresses the merge as a combination of two optimization-induced parameter displacements, not a mixture of training objectives or a decomposition of causal contributions. Their common initialization makes compatibility plausible, while the scoring functions, stochasticity, and update rules discussed in Section~\ref{understanding-the-relationship-between-sft-and-rlcd-q4} may generate different displacements. A useful hypothesis is that these differences can improve the combined probability predictor even when both routes use the same reference information.
+
+\textbf{A probability-space explanation.} Consider the two endpoint predictions $p_R$ and $p_C$ on the same input, their reference distribution $q$, and the unnormalized squared distribution error $B(p,q)=\lVert p-q\rVert_2^2$. For the probability average $\bar p_\lambda=(1-\lambda)p_R+\lambda p_C$, an exact identity is
+\begin{align*}
+B(\bar p_\lambda,q)
+={}&(1-\lambda)B(p_R,q)+\lambda B(p_C,q)\\
+&-\lambda(1-\lambda)\lVert p_R-p_C\rVert_2^2.
+\end{align*}
+The disagreement term shows how combining different probability errors can improve upon the weighted average of the endpoint errors. With $e_R=p_R-q$ and $e_C=p_C-q$, the coefficient minimizing expected squared error for this probability average is
+\[
+\lambda^* = \operatorname{clip}_{[0,1]}\!\left(
+\frac{\mathbb E[\lVert e_R\rVert_2^2-e_R^\top e_C]}
+{\mathbb E\lVert e_R-e_C\rVert_2^2}\right),
+\]
+when the denominator is positive. Thus an interior optimum is possible, depending on the error magnitudes and their correlation; it need not be at $0.5$ or $0.25$. This identity concerns probability averaging, not the reported weight interpolation. If the prediction function is approximately affine along the parameter segment, then $p_{\theta_\lambda}\approx\bar p_\lambda$, providing a potential explanation of the merged model's behavior. Nonlinear prediction changes or loss barriers can invalidate this approximation. Neither the identity nor the historical results establish that the parameter segment is linearly connected, that ECE must improve, or that the observed gains arise from this mechanism.
+
+\textbf{Directions for further investigation.} A minimal follow-up would reuse the existing checkpoints, evaluate both endpoints and a small set of intermediate coefficients, and choose the mixing coefficient using an independent validation set before final testing. Comparing parameter interpolation against probability averaging would help distinguish error complementarity from parameter-space effects. The same evaluation could report ECE, soft Brier, ACC, and macro-F1 under the existing protocol, including cross-benchmark transfer. Matched-budget parent training and further seeds would subsequently help isolate the role of the learning route from other training choices. This opens a direction beyond selecting SFT or RL alone: combining the optimization trajectories may offer a practical way to exploit their different inductive effects while preserving a single decision model.
+\FloatBarrier

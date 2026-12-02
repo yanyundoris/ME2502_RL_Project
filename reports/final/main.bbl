@@ -1,4 +1,4 @@
-\begin{thebibliography}{34}
+\begin{thebibliography}{36}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -205,6 +205,17 @@ J.~Palmer.
 \newblock URL \url{https://huggingface.co/datasets/Praveenrajus/jev-bench}.
 \newblock Dataset card.
 
+\bibitem[Ram{\'e} et~al.(2023)Ram{\'e}, Couairon, Dancette, Gaya, Shukor,
+  Soulier, and Cord]{r36}
+Alexandre Ram{\'e}, Guillaume Couairon, Corentin Dancette, Jean-Baptiste Gaya,
+  Mustafa Shukor, Laure Soulier, and Matthieu Cord.
+\newblock {Rewarded Soups: Towards Pareto-Optimal Alignment by Interpolating
+  Weights Fine-Tuned on Diverse Rewards}.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~36, pages 71095--71134, 2023.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2023/hash/e12a3b98b67e8395f639fde4c2b03168-Abstract-Conference.html}.
+
 \bibitem[Vaicenavicius et~al.(2019)Vaicenavicius, Widmann, Andersson, Lindsten,
   Roll, and Sch{\"o}n]{r9}
 J.~Vaicenavicius, D.~Widmann, C.~Andersson, F.~Lindsten, J.~Roll, and
@@ -239,6 +250,18 @@ R.~J. Williams.
 \newblock \emph{Machine Learning}, 8:\penalty0 229--256, 1992.
 \newblock \doi{10.1007/BF00992696}.
 \newblock URL \url{https://doi.org/10.1007/BF00992696}.
+
+\bibitem[Wortsman et~al.(2022)Wortsman, Ilharco, Gadre, Roelofs, Gontijo-Lopes,
+  Morcos, Namkoong, Farhadi, Carmon, Kornblith, and Schmidt]{r35}
+Mitchell Wortsman, Gabriel Ilharco, Samir~Ya Gadre, Rebecca Roelofs, Raphael
+  Gontijo-Lopes, Ari~S. Morcos, Hongseok Namkoong, Ali Farhadi, Yair Carmon,
+  Simon Kornblith, and Ludwig Schmidt.
+\newblock {Model Soups: Averaging Weights of Multiple Fine-Tuned Models
+  Improves Accuracy without Increasing Inference Time}.
+\newblock In \emph{Proceedings of the 39th International Conference on Machine
+  Learning}, volume 162 of \emph{Proceedings of Machine Learning Research},
+  pages 23965--23998, 2022.
+\newblock URL \url{https://proceedings.mlr.press/v162/wortsman22a.html}.
 
 \bibitem[Yaldiz et~al.(2026)Yaldiz, Spiliopoulou, Qi, Varia, Doss, and
   Pappas]{r15}

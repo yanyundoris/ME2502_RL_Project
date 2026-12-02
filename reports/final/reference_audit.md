@@ -298,3 +298,10 @@ All 34 bibliography entries were checked against their primary publisher, author
 - **Evidence checked:** Version-specific abstract and dataset landing page.
 - **Supported use in report:** System1-Arena covers diverse decision tasks and includes closed-loop environments. Our experiment uses only the specified soft-label subset; it does not establish strict OOD or long-horizon calibration.
 - **Status:** source identity and cited claim checked.
+
+## v17 additions (two entries)
+
+- **r35** Wortsman et al. (2022), *Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time*, ICML, PMLR 162:23965–23998. Official record: https://proceedings.mlr.press/v162/wortsman22a.html . Scope: compatible fine-tuned model weight averaging and inference cost.
+- **r36** Ramé et al. (2023), *Rewarded soups: towards Pareto-optimal alignment by interpolating weights fine-tuned on diverse rewards*, NeurIPS 36, 71095–71134. Official record: https://proceedings.neurips.cc/paper_files/paper/2023/hash/e12a3b98b67e8395f639fde4c2b03168-Abstract-Conference.html . Page range: https://www.proceedings.com/075280-3114.html . Scope: motivation for investigating interpolation of branches with diverse reward objectives. No claim that our interpolation is Pareto-optimal.
+
+The original 34 entries were not changed or re-audited in this revision.

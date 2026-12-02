@@ -13,6 +13,8 @@ Taihua Chen · Yanyun LIU
 | [main.tex](main.tex) | Main document, packages, title, and bibliography |
 | [abstract.tex](abstract.tex) | Abstract and repository link |
 | [body.tex](body.tex) | Report body, tables, and equations |
+| [future_work.tex](future_work.tex) | Future work and weight interpolation results |
+| [team_contributions.tex](team_contributions.tex) | Team contributions |
 | [course_report_style.sty](course_report_style.sty) | Course report layout and ME2502 running header |
 | [references.bib](references.bib) | Bibliography sources |
 | [main.bbl](main.bbl) | Precompiled bibliography |
