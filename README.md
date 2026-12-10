@@ -7,6 +7,7 @@ DecisionRL 研究 RLCD 相对于 SFT 在决策准确性、概率校准和跨基�
 
 ## 文档
 
+- [Presentation PDF](artifacts/presentations/ME2502_Group_41_Presentation.pdf) · [Beamer 源码与讲稿](reports/presentation/README.md)
 - [Final report PDF](artifacts/reports/ME2502_Final_Report_DecisionRL.pdf) · [LaTeX 源码](reports/final/main.tex)
 - [Proposal PDF](artifacts/reports/ME2502_Project_Proposal_DecisionRL.pdf) · [LaTeX 源码](reports/proposal/rlcd_proposal.tex)
 - [报告编译与图表重绘](reports/README.md)
@@ -16,13 +17,14 @@ DecisionRL 研究 RLCD 相对于 SFT 在决策准确性、概率校准和跨基�
 ## 目录
 
 ```text
-reports/          Final report、Proposal 及配套图表
+reports/          Final report、Proposal、Presentation 及配套图表
 src/decisionrl/   Python 项目代码
 third_party/      Taihua Chen 的 Laya 训练源码及依赖
 configs/          模型、数据、训练和评估配置
 data/            原始数据、处理结果和外部基准
 results/          实验指标、分析和结果图
 artifacts/reports/ 课程报告 PDF
+artifacts/presentations/ 课堂演示 PDF
 build/            LaTeX 日志与中间文件
 ```
 

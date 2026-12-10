@@ -6,6 +6,7 @@
 |---|---|---|
 | Final report | [final/main.tex](final/main.tex) | [ME2502_Final_Report_DecisionRL.pdf](../artifacts/reports/ME2502_Final_Report_DecisionRL.pdf) |
 | Proposal | [proposal/rlcd_proposal.tex](proposal/rlcd_proposal.tex) | [ME2502_Project_Proposal_DecisionRL.pdf](../artifacts/reports/ME2502_Project_Proposal_DecisionRL.pdf) |
+| Presentation | [presentation/main.tex](presentation/main.tex) | [ME2502_Group_41_Presentation.pdf](../artifacts/presentations/ME2502_Group_41_Presentation.pdf) |
 
 ## 本地编译
 
@@ -28,6 +29,9 @@ latexmk 自动处理多轮编译和参考文献。最终 PDF 输出到 `artifact
 配套 `main.bbl` 提供预生成的参考文献。
 
 Proposal 对应 `proposal/`，主文件为 `rlcd_proposal.tex`。
+
+Presentation 对应 `presentation/`，主文件为 `main.tex`；演示源码、讲稿和编译说明见
+[Presentation 说明](presentation/README.md)。
 
 ## 重绘图表
 

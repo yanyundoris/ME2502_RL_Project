@@ -1,0 +1,527 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[default]{sourcesanspro}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,mathtools,microtype,colortbl,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usefonttheme{professionalfonts}
+\definecolor{Navy}{HTML}{142C46}
+\definecolor{Ink}{HTML}{263748}
+\definecolor{Muted}{HTML}{57697B}
+\definecolor{Line}{HTML}{D9E1E9}
+\definecolor{Pale}{HTML}{F3F6F9}
+\definecolor{CE}{HTML}{0072B2}
+\definecolor{RL}{HTML}{A96C08}
+\definecolor{Stop}{HTML}{647281}
+\definecolor{Teal}{HTML}{148575}
+\definecolor{LightBlue}{HTML}{E8F3FA}
+\definecolor{LightGold}{HTML}{FFF2D8}
+\definecolor{NavBg}{HTML}{F1F5F8}
+\definecolor{TableHead}{HTML}{EDF2F6}
+\definecolor{Accent}{HTML}{A64F72}
+\definecolor{RLFill}{HTML}{E69F00}
+\definecolor{SoftWhite}{HTML}{F8FAFC}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{frametitle}{fg=Navy,bg=white}
+\setbeamercolor{structure}{fg=Navy}
+\setbeamerfont{frametitle}{size=\fontsize{17.4}{19.8}\selectfont,series=\bfseries}
+\setbeamerfont{normal text}{size=\fontsize{10}{12}\selectfont}
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{CE}\small\raise0.2ex\hbox{\textbullet}}
+\setbeamertemplate{itemize subitem}{\color{Muted}\small\textendash}
+\setlength{\parskip}{0pt}
+\setlength{\leftmargini}{4mm}
+\newcommand{\stage}{\number\value{section}}
+\newcommand{\sourceinfo}{}
+\newcommand{\src}[1]{\renewcommand{\sourceinfo}{#1}}
+% Unified academic navigation: a restrained slate band and active navy tab.
+\setbeamertemplate{headline}{\leavevmode\begin{tikzpicture}[x=1mm,y=1mm,baseline=(current bounding box.south)]
+\path[use as bounding box] (0,0) rectangle (160,6);
+\fill[NavBg] (0,0) rectangle (160,6);
+\foreach \n/\x/\lab in {1/20/Introduction,2/60/Experiments,3/100/Theoretical Analysis,4/140/Discussion \& Conclusion}{
+\ifnum\stage=\n\relax
+\fill[Navy] (\x-20,0) rectangle (\x+20,6);
+\def\navcolor{white}
+\else
+\def\navcolor{Muted}
+\fi
+\node[anchor=center,text=\navcolor,font=\fontsize{7.1}{8.3}\selectfont\bfseries] at (\x,3.1) {\lab};
+}\end{tikzpicture}}
+\setbeamertemplate{frametitle}{\nointerlineskip\vskip1.3mm\begin{beamercolorbox}[wd=\paperwidth,leftskip=7mm,rightskip=7mm,sep=0pt]{frametitle}\usebeamerfont{frametitle}\insertframetitle\par\end{beamercolorbox}\vskip.7mm}
+% Brand mark integrated with the course footer; the header owns the hierarchy.
+\newcommand{\slaiFooterMark}{\raisebox{-.5mm}[0pt][0pt]{\includegraphics[height=2.65mm,keepaspectratio]{figures/slai_mark.pdf}}}
+\newcommand{\groupFooter}{\textbf{Group 41}\enspace $\cdot$ \enspace\textbf{Presentation Rank 14}}
+\setbeamertemplate{footline}{\leavevmode\begin{beamercolorbox}[wd=\paperwidth,ht=3mm,dp=1.7mm,leftskip=7mm,rightskip=7mm]{normal text}\color{Muted}\fontsize{6.5}{7.5}\selectfont\makebox[0pt][l]{\slaiFooterMark\hspace{1.25mm}\textbf{ME2502 Reinforcement Learning}}\hfill{\color{Navy}\groupFooter}\hfill\makebox[0pt][r]{\insertframenumber\, / \,\inserttotalframenumber}\end{beamercolorbox}}
+\newcommand{\kicker}[1]{{\color{CE}\fontsize{8}{9}\selectfont\bfseries\MakeUppercase{#1}}\par\vspace{.8mm}}
+\newcommand{\bigmsg}[1]{{\color{Navy}\fontsize{15}{17}\selectfont\bfseries #1}\par}
+\newcommand{\callout}[1]{\par\vspace{1.5mm}\noindent\colorbox{Pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{Navy}\bfseries\strut #1\strut}}\par}
+\newcommand{\takeaway}[1]{\par\noindent\begingroup\setlength{\fboxsep}{1.35mm}\colorbox{Pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{Navy}\small\bfseries \textcolor{CE}{Takeaway:}\enspace #1}}\endgroup\par}
+\newcommand{\microtext}[1]{{\fontsize{8.5}{10}\selectfont\color{Muted}#1}}
+\newcommand{\num}[2]{{\color{#1}\fontsize{21}{23}\selectfont\bfseries #2}}
+\newcommand{\fig}[2]{\includegraphics[width=#1]{figures/#2.pdf}}
+\newcommand{\figlimit}[3]{\includegraphics[width=#1,height=#2,keepaspectratio]{figures/#3.pdf}}
+\newcommand{\ce}{\textcolor{CE}{\textbf{CE}}}
+\newcommand{\rl}{\textcolor{RL}{\textbf{RLCD}}}
+\newcommand{\st}{\textcolor{Stop}{\textbf{Stop}}}
+\newcommand{\minorhead}[1]{{\color{Navy}\bfseries #1}\par\vspace{.5mm}}
+\newcommand{\thinrule}{\par\vspace{1mm}{\color{Line}\hrule height .4pt}\vspace{.8mm}}
+\newcommand{\notepara}[1]{\note{#1}}
+
+\title{From System 2 to System 1: Rethinking What RL Adds Beyond SFT in Calibrated Decisions}
+\author{Taihua Chen \and Yanyun LIU}
+\hypersetup{pdftitle={From System 2 to System 1: Rethinking What RL Adds Beyond SFT in Calibrated Decisions},pdfauthor={Taihua Chen and Yanyun LIU}}
+\begin{document}
+% 01 — title cover with institute logo
+\begin{frame}[plain]
+\vspace*{10mm}
+{\color{Muted}\fontsize{9.5}{11.5}\selectfont\bfseries ME2502 \enspace / \enspace REINFORCEMENT LEARNING COURSE PROJECT}\par
+\vspace{7mm}
+{\color{Navy}\fontsize{33}{36}\selectfont\bfseries From System 2\\to System 1}\par
+\vspace{3mm}
+{\color{Ink}\fontfamily{qpl}\fontseries{m}\fontshape{n}\fontsize{17.8}{21.5}\selectfont Rethinking What RL Adds Beyond SFT\\in Calibrated Decisions}\par
+\vspace{4mm}
+{\color{Accent}\rule{28mm}{1.5pt}}\par
+\vfill
+{\color{Ink}\fontsize{12}{15}\selectfont\bfseries Taihua Chen \qquad Yanyun LIU}\par
+\vspace{1.7mm}
+{\fontsize{9.5}{11.5}\selectfont\textcolor{Muted}{\textbf{Code:}}\enspace\href{https://github.com/yanyundoris/ME2502_RL_Project}{\textcolor{CE}{github.com/yanyundoris/ME2502\_RL\_Project}}}\par
+\vspace*{4mm}
+\begin{tikzpicture}[remember picture,overlay]
+% Institute logo: original PDF, aspect ratio preserved; prominent cover variant.
+\node[anchor=north east,inner sep=0] at ([xshift=-7mm,yshift=-7mm]current page.north east) {\includegraphics[width=47mm,keepaspectratio]{figures/slai_logo.pdf}};
+\node[anchor=base west,inner sep=0,text=Muted,font=\fontsize{6.5}{7.5}\selectfont\bfseries] at ([xshift=7mm,yshift=1.7mm]current page.south west) {ME2502 Reinforcement Learning};
+\node[anchor=base,inner sep=0,text=Navy,font=\fontsize{6.5}{7.5}\selectfont] at ([yshift=1.7mm]current page.south) {\groupFooter};
+\node[anchor=base east,inner sep=0,text=Muted,font=\fontsize{6.5}{7.5}\selectfont] at ([xshift=-7mm,yshift=1.7mm]current page.south east) {\insertframenumber\, / \,\inserttotalframenumber};
+\end{tikzpicture}
+\end{frame}
+
+\section{Introduction}
+% 02
+\subsection{Motivation and probabilistic decisions}
+\src{Final Report, Introduction and Fig. 1, p. 2.}
+\begin{frame}[t]{From System 2 reasoning to System 1 decisions}
+\begin{columns}[T,onlytextwidth]
+\column{.73\textwidth}
+\centering\figlimit{\linewidth}{60mm}{fig1_full}
+\column{.24\textwidth}
+\vspace{1mm}
+\minorhead{System 2}
+Outcome feedback enables exploration and credit assignment without step-level labels.\par\vspace{3mm}
+\minorhead{Static System 1}
+Direct probability prediction with a known training target.\par\vspace{3mm}
+\textbf{Full supervision enables direct optimization.}
+\end{columns}
+\end{frame}
+% 03 — Aligned Jev-like task and RLCD as a decision problem
+\src{Final Report, Secs. 3.1--3.3 and 6.2; report(3).md, Probability Prediction and Training Objectives. Illustrative example.}
+\begin{frame}[t]{RLCD: a one-step policy gradient problem}
+\vspace{1mm}
+{\setlength{\fboxsep}{2.5mm}\noindent\colorbox{Pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\textcolor{CE}{\textbf{Input}}\quad ``I cannot sign in after resetting my password.''\hfill\textcolor{Navy}{\textbf{Task:}} Route the request.}}}\par
+\vspace{2.5mm}
+\begin{columns}[T,onlytextwidth]
+\column{.43\textwidth}
+\kicker{Example: support routing}
+{\small\renewcommand{\arraystretch}{1.28}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+\rowcolor{TableHead} \textbf{Candidate} & \textbf{Prediction $a$} & \textbf{Target $q$}\\
+\midrule
+\textcolor{CE}{\textbf{Account support}} & \textcolor{CE}{\textbf{0.85}} & 0.70\\
+Billing & 0.05 & 0.10\\
+Other & 0.10 & 0.20\\
+\bottomrule
+\end{tabularx}}\par\vspace{2mm}
+{\small\textbf{Decision:} Account support ($\arg\max_k a_k$).}\par\vspace{.8mm}
+\microtext{$q$: the target distribution used for training.}
+\column{.53\textwidth}
+\kicker{RLCD as a one-step MDP}
+{\small\renewcommand{\arraystretch}{1.28}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{Navy}}l X@{}}
+\toprule
+\rowcolor{TableHead} \textbf{Element} & \textbf{Definition}\\
+\midrule
+State $s$ & Text, task, candidates\\
+Action $a$ & Full probability vector $a\in\Delta_K$\\
+Policy $\pi_\theta$ & Sample $A\sim\pi_\theta(\cdot\mid s)$\\
+Reward $r$ & Probability score $R(A,q)$\\
+Horizon & One decision per episode\\
+\bottomrule
+\end{tabularx}}\par
+\end{columns}
+\vfill
+\thinrule
+{\centering
+\begin{tikzpicture}[x=1mm,y=1mm,inner sep=0,outer sep=0]
+\path[use as bounding box] (0,0) rectangle (146,9.5);
+\path[fill=LightBlue,draw=CE,line width=.45pt,rounded corners=1.2pt] (2,1) rectangle (46,9);
+\node[anchor=center,text=CE,font=\fontsize{10.3}{12}\selectfont\bfseries] at (24,5) {One-step MDP};
+\draw[-{Latex[length=2.2mm]},Muted,line width=.8pt] (49,5)--(58,5);
+\path[fill=LightGold,draw=RL,line width=.45pt,rounded corners=1.2pt] (61,1) rectangle (144,9);
+\node[anchor=center,text=RL,font=\fontsize{10.3}{12}\selectfont\bfseries] at (102.5,5) {REINFORCE-style policy optimization};
+\end{tikzpicture}\par
+\vspace{1mm}
+{\color{Navy}\normalsize\bfseries Direct policy optimization without temporal credit assignment.}\par}
+\end{frame}
+% 04
+\subsection{Learning conditions and research question}
+\src{Final Report, Table 1, p. 6; Secs. 2.4 and 3.1; report(3).md, Introduction.}
+\begin{frame}[t]{What makes this RL setting special?}
+\vspace{2mm}
+{\centering
+\begingroup
+\fontfamily{ptm}\fontsize{7.5}{8.7}\selectfont
+\color{Ink}\setlength{\tabcolsep}{1.4mm}\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{28mm}>{\raggedright\arraybackslash}p{57mm}>{\raggedright\arraybackslash}p{50mm}@{}}
+\toprule
+\rowcolor{TableHead}
+\textbf{Dimension} & \textbf{System 2 reasoning} & \textbf{Static System 1}\\
+\rowcolor{TableHead}
+ & \textit{Outcome-supervised} & \textit{Full-reference prediction}\\
+\midrule
+\rowcolor{Pale}\multicolumn{3}{@{}l}{\textbf{Supervision and objective}}\\
+Reference signal & Outcome feedback; no step labels required & Hard labels or soft reference distributions\\[.5mm]
+Optimization target & Score of generated solutions; often non-differentiable through generation & Differentiable probability score\\[.5mm]
+\rowcolor{Pale}\multicolumn{3}{@{}l}{\textbf{Decision structure and exploration}}\\
+Decision horizon & Sequential generation; credit assignment & Single probability report\\[.5mm]
+Data and sampling & Policy-generated trajectories; evaluate alternative solutions & Fixed inputs; sampled reports use the same reference\\[.5mm]
+\midrule
+\rowcolor{TableHead}
+\textbf{Role of SFT and RL} & \textbf{SFT:} Imitation learning from fixed demonstrations.\newline \textbf{RL:} Goes further through exploration and credit assignment. & Shared reference supervision.\newline \textbf{Relationship to be explored.}\\
+\bottomrule
+\end{tabular}
+\endgroup\par}
+\vspace{3mm}
+{\color{CE}\bfseries Full-reference supervision\enspace $\cdot$ \enspace Single-step decision\enspace $\cdot$ \enspace Differentiable score}\par
+\callout{How should we understand the relationship between SFT and RL in this System 1 setting?}
+\end{frame}
+
+\section{Experiments}
+% 05 — Question-driven study overview
+\subsection{Research questions and evaluation}
+\src{Final Report, Table 2 and Secs. 4--6; RL Project.pdf, pp. 1--10; report(3).md, Q1--Q4.}
+\begin{frame}[t]{SFT and RLCD: four research questions}
+\vspace{1.5mm}
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,inner sep=0,outer sep=0]
+\path[use as bounding box] (0,0) rectangle (146,63);
+% Research questions: retain only focus and question. Survey overview stands separately.
+\path[fill=TableHead] (0,57.5) rectangle (93,63);
+\node[anchor=west,text=Muted,font=\fontsize{7.8}{9.2}\selectfont\bfseries] at (0,60.4) {FOCUS};
+\node[anchor=west,text=Muted,font=\fontsize{7.8}{9.2}\selectfont\bfseries] at (31,60.4) {RESEARCH QUESTION};
+\draw[Navy,line width=.65pt] (0,57.5)--(93,57.5);
+\foreach \yy/\id/\focus/\question in {
+  52.8/1/{Calibration}/{Does RLCD better address\\overconfidence?},
+  43.4/2/{Generalization}/{Which method generalizes better across benchmarks?},
+  34/3/{Refinement}/{What can each add after stronger SFT?},
+  24.6/4/{Theory}/{How are their objectives and gradients related?}}{
+  \node[anchor=west,text=CE,font=\fontsize{9.7}{11.4}\selectfont\bfseries] at (0,\yy) {Q\id};
+  \node[anchor=west,text=Navy,font=\fontsize{9.5}{11.2}\selectfont\bfseries,text width=23mm,align=left] at (7.7,\yy) {\focus};
+  \node[anchor=west,text=Ink,font=\fontsize{10.1}{12.0}\selectfont,text width=61mm,align=left] at (31,\yy) {\question};
+  \draw[Line,line width=.4pt] (0,\yy-4.7)--(93,\yy-4.7);
+}
+% A single high-level survey-to-selection summary, not a metric-by-question table.
+\draw[Line,line width=.5pt] (96,19.9)--(96,63);
+\node[anchor=west,text=CE,font=\fontsize{8.3}{9.6}\selectfont\bfseries] at (100,60.4) {DATASET SELECTION};
+\draw[Line,line width=.4pt] (100,57.5)--(146,57.5);
+\node[anchor=center,text=Navy,font=\fontsize{24}{26}\selectfont\bfseries] at (110,50.8) {19};
+\node[anchor=center,text=Navy,font=\fontsize{24}{26}\selectfont\bfseries] at (136,50.8) {6};
+\draw[-{Latex[length=2.1mm]},Muted,line width=.8pt] (118,50.8)--(128,50.8);
+\node[anchor=center,text=Muted,font=\fontsize{8.5}{10}\selectfont,align=center] at (110,43.1) {Datasets\\reviewed};
+\node[anchor=center,text=Muted,font=\fontsize{8.5}{10}\selectfont,align=center] at (136,43.1) {Benchmarks\\selected};
+\node[anchor=west,text=Ink,font=\fontsize{9.0}{10.7}\selectfont,align=left,text width=46mm] at (100,33.7) {\textbf{Priorities:} complete probability targets and label quality};
+\draw[Line,line width=.4pt] (100,27.8)--(146,27.8);
+\node[anchor=west,text=Muted,font=\fontsize{8.5}{10}\selectfont] at (100,24.8) {4 probability benchmarks};
+\node[anchor=west,text=Muted,font=\fontsize{8.5}{10}\selectfont] at (100,20.8) {2 task-accuracy benchmarks};
+% Group all continuation information into a single structured panel.
+\path[fill=Pale,rounded corners=1.2pt] (0,0.4) rectangle (146,17.4);
+\node[anchor=west,text=Navy,font=\fontsize{8.7}{10.2}\selectfont\bfseries] at (2.8,14.5) {Controlled comparisons};
+\node[anchor=east,text=Muted,font=\fontsize{8.1}{9.6}\selectfont] at (143.2,14.5) {EuroBERT-610M \enspace $\cdot$ \enspace Matched continuation};
+\draw[Line,line width=.4pt] (2.8,12.2)--(143.2,12.2);
+\node[anchor=west,text=Muted,font=\fontsize{8.5}{10.1}\selectfont\bfseries] at (2.8,9.8) {Initial SFT (Q1--Q2)};
+\node[anchor=west,text=Muted,font=\fontsize{8.5}{10.1}\selectfont\bfseries] at (76.1,9.8) {Higher-budget SFT (Q3)};
+\node[anchor=west,text=Ink,font=\fontsize{10.0}{11.7}\selectfont] at (2.8,6.0) {\st{} / \ce{} / \textcolor{Teal}{\textbf{Brier}} / \rl{}};
+\node[anchor=west,text=Ink,font=\fontsize{10.0}{11.7}\selectfont] at (76.1,6.0) {\st{} / \ce{} / \rl{}};
+\draw[Line,line width=.4pt] (73.1,4.1)--(73.1,11.0);
+\node[anchor=west,text=Muted,font=\fontsize{7.8}{9.2}\selectfont] at (2.8,2.1) {Stop: keep the SFT checkpoint \enspace $\cdot$ \enspace CE/Brier: direct supervision \enspace $\cdot$ \enspace RLCD: policy gradient};
+\end{tikzpicture}
+\end{frame}
+% 06 — Q1: soft-reference confidence analysis only
+\subsection{Calibration (Q1)}
+\src{Final Report, Fig. 3, p. 13; report(3).md, Q1, soft-reference confidence analysis.}
+\begin{frame}[t]{Q1. Overconfidence: SFT can be as effective as RLCD}
+\vspace{1mm}
+{\setlength{\fboxsep}{2mm}\noindent\colorbox{Pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\textbf{Mean confidence gap:} predicted probability $-$ soft-target probability for the selected class.}}}\par
+\vspace{4.5mm}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}
+\minorhead{Overconfidence (Typed and JevAlt)}
+{\small Mean confidence gap (percentage points)}\par\vspace{.8mm}
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,inner sep=0,outer sep=0]
+\path[use as bounding box] (0,0) rectangle (71,34);
+\fill[CE] (16,30.6) rectangle (20,32.9);
+\node[anchor=west,text=Ink,font=\fontsize{9}{10.5}\selectfont] at (21.5,31.75) {CE};
+\fill[RLFill] (35,30.6) rectangle (39,32.9);
+\node[anchor=west,text=Ink,font=\fontsize{9}{10.5}\selectfont] at (40.5,31.75) {RLCD};
+\foreach \v in {0,1,2,3,4,5}{
+  \draw[Line,line width=.35pt] ({14+9*\v},5.0)--({14+9*\v},28);
+  \node[text=Muted,font=\fontsize{8.2}{9.6}\selectfont] at ({14+9*\v},2.8) {\v};
+}
+\foreach \yy/\lab/\c/\r/\cl/\rlab in {25.3/Typed/3.40/4.25/+3.40/+4.25,11.6/JevAlt/2.57/3.45/+2.57/+3.45}{
+  \node[anchor=east,text=Ink,font=\fontsize{9.6}{11.2}\selectfont] at (11.8,\yy-1.6) {\lab};
+  \fill[CE] (14,\yy-.4) rectangle ({14+9*\c},\yy+2.7);
+  \fill[RLFill] (14,\yy-4.6) rectangle ({14+9*\r},\yy-1.5);
+  \node[anchor=west,text=Ink,font=\fontsize{9}{10.5}\selectfont] at ({15.1+9*\c},\yy+1.15) {\cl};
+  \node[anchor=west,text=Ink,font=\fontsize{9}{10.5}\selectfont] at ({15.1+9*\r},\yy-3.05) {\rlab};
+}
+\end{tikzpicture}\par
+\raggedright
+\column{.48\textwidth}
+\minorhead{Underconfidence (jev-bench)}
+{\small Both models are underconfident on all three sources.}\par\vspace{1.5mm}
+{\small\renewcommand{\arraystretch}{1.6}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}Xc@{}}
+\toprule
+\rowcolor{TableHead} \textbf{Source} & \textbf{Closer to soft target}\\
+\midrule
+GoEmotions & \cellcolor{LightBlue}\ce{}\\
+Civil Comments & \cellcolor{LightGold}\rl{}\\
+Measuring Hate Speech & \cellcolor{LightGold}\rl{}\\
+\bottomrule
+\end{tabularx}}\par\vspace{1.4mm}
+\microtext{Smaller absolute mean confidence gap.}
+\end{columns}
+\vfill
+\takeaway{CE is less overconfident on Typed and JevAlt; RLCD is closer on two underconfident sources.}
+\end{frame}
+% 07 — Q2: aggregate result and original domain evidence
+\subsection{Generalization (Q2)}
+\src{Final Report, Fig. 4 and Table 5, pp. 15--16; report(3).md, Q2.}
+\begin{frame}[t]{Q2. Generalization: SFT remains a strong baseline}
+\kicker{S1-Arena \enspace / \enspace Cross-benchmark evaluation}
+\begin{columns}[T,onlytextwidth]
+\column{.50\textwidth}
+\centering\figlimit{\linewidth}{38mm}{fig4a_domains_rounded}\par\vspace{1mm}
+\raggedright\small\textbf{RLCD outperforms CE in 6/9 domains}.
+\column{.47\textwidth}
+\centering\figlimit{\linewidth}{38mm}{fig4b_aggregate}\par\vspace{1mm}
+\raggedright\small\textbf{Initial SFT: 0.2277} vs. 0.2570--0.2598.\par
+\end{columns}
+\vfill
+\thinrule
+\small\textbf{CE vs. RLCD:} similar domain averages, but CE has lower sample-weighted Brier.\par
+\microtext{RLCD $-$ CE: domain $+0.0007$ (CI includes 0); sample $+0.0043$ (95\% CI $[0.0023,0.0063]$).}\par\vspace{1mm}
+\takeaway{CE and RLCD have close domain averages; initial SFT achieves the lowest domain-mean Brier.}
+\end{frame}
+% 08 — Q3: original table, no extra validation slide
+\subsection{Refinement after stronger SFT (Q3)}
+\src{Final Report, Table 6 and Sec. 5.3, pp. 15--17; report(3).md, Q3.}
+\begin{frame}[t]{\fontsize{16.0}{19.8}\selectfont Q3. After stronger SFT, RLCD has no consistent advantage}
+\kicker{Validation-selected SFT (3$\times$ initial exposure) \enspace / \enspace Soft Brier $\downarrow$}
+\vspace{1mm}
+{\small\renewcommand{\arraystretch}{1.27}\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}X>{\centering\arraybackslash}p{25mm}>{\centering\arraybackslash}p{25mm}>{\centering\arraybackslash}p{25mm}@{}}
+\toprule
+\rowcolor{TableHead} \textbf{Evaluation set} & \textcolor{Stop}{\textbf{Stopped SFT}} & \textcolor{CE}{\textbf{Cont. CE}} & \textcolor{RL}{\textbf{RLCD}}\\
+\midrule
+\rowcolor{SoftWhite} \multicolumn{4}{@{}l}{\textcolor{Muted}{\textit{Probability fitting}}}\\
+Typed & 0.0610 & \cellcolor{LightBlue}\textbf{0.0493} & 0.0509\\
+jev-bench (3-source mean) & 0.1850 & 0.1760 & \cellcolor{LightGold}\textbf{0.1699}\\
+JevAlt & 0.1121 & \cellcolor{LightBlue}\textbf{0.1055} & 0.1087\\
+\midrule
+\rowcolor{SoftWhite} \multicolumn{4}{@{}l}{\textcolor{Muted}{\textit{Cross-benchmark generalization}}}\\
+S1-Arena (9-domain mean) & \cellcolor{TableHead}\textbf{0.2591} & 0.3016 & 0.2930\\
+\bottomrule
+\end{tabularx}}\par
+\vspace{1mm}
+{\small Both continuation methods improve Brier on the three probability-fitting benchmarks.\par}
+\vfill
+\thinrule
+\small\textbf{jev-bench:} RLCD $-$ CE $=-0.0061$ Brier (95\% CI $[-0.0081,-0.0042]$).\par
+\vspace{1mm}
+\takeaway{Both improve probability fit; RLCD leads on jev-bench, CE on Typed and JevAlt.}
+\end{frame}
+
+\section{Theoretical Analysis}
+% 09 — Q4: matched objectives and estimators, balanced proof overview
+\subsection{Q4: Shared objective and expected gradient}
+\src{Final Report, Secs. 6.1--6.2, pp. 18--19; report(3).md, Q4.}
+\begin{frame}[t]{Q4. Shared objective, shared expected gradient}
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,inner sep=0,outer sep=0]
+\path[use as bounding box] (0,0) rectangle (146,65);
+% The first identity: symmetric definitions and a short statement of equivalence.
+\node[anchor=west,text=CE,font=\fontsize{9}{10.5}\selectfont\bfseries] at (0,62) {01\enspace DETERMINISTIC OBJECTIVE};
+\node[anchor=east,text=Muted,font=\fontsize{8.7}{10}\selectfont] at (146,62) {Pure, untruncated log score};
+\node[text=CE,font=\fontsize{10.8}{12.5}\selectfont\bfseries] at (36,55.5) {Direct CE loss};
+\node[text=RL,font=\fontsize{10.8}{12.5}\selectfont\bfseries] at (110,55.5) {Log-score reward};
+\node[text=Ink,font=\fontsize{13.5}{15.5}\selectfont] at (36,49.3) {$L_{\rm CE}=-\sum_k q_k\log p_k$};
+\node[text=Ink,font=\fontsize{13.5}{15.5}\selectfont] at (110,49.3) {$R_{\rm CE}=\sum_k q_k\log p_k$};
+\draw[Line,line width=.45pt] (73,52.8)--(73,46);
+\node[text=Navy,font=\fontsize{11}{13}\selectfont] at (73,42.6) {$R_{\rm CE}=-L_{\rm CE}$\quad\textbf{\,\,\,Same optimization objective}};
+\draw[Line,line width=.45pt] (0,38.6)--(146,38.6);
+% The second identity: name the shared noisy objective and show both gradient expressions.
+\node[anchor=west,text=CE,font=\fontsize{9}{10.5}\selectfont\bfseries] at (0,34.9) {02\enspace MATCHED STOCHASTIC OBJECTIVE};
+\node[text=Ink,font=\fontsize{11.8}{14}\selectfont] at (73,28.6) {$A=\operatorname{softmax}(z_\theta+\varepsilon),\qquad J_\sigma=\mathbb E_\varepsilon[R_{\rm CE}(A,q)]$};
+\draw[CE,line width=.8pt] (0,24.1)--(70,24.1);
+\draw[RL,line width=.8pt] (76,24.1)--(146,24.1);
+\node[text=CE,font=\fontsize{10.8}{12.5}\selectfont\bfseries] at (35,20.4) {Pathwise gradient};
+\node[text=RL,font=\fontsize{10.8}{12.5}\selectfont\bfseries] at (111,20.4) {Score-function gradient};
+\node[text=Muted,font=\fontsize{9}{10.5}\selectfont] at (35,16.7) {Chain rule};
+\node[text=Muted,font=\fontsize{9}{10.5}\selectfont] at (111,16.7) {Log-derivative trick};
+\node[text=Ink,font=\fontsize{12}{14}\selectfont] at (35,11.9) {$\mathbb E_\varepsilon[\nabla_\theta R_{\rm CE}(A,q)]$};
+\node[text=Ink,font=\fontsize{11.3}{13}\selectfont] at (111,11.9) {$\mathbb E_A[(R_{\rm CE}-b)\nabla_\theta\log\pi_\theta(A\mid x)]$};
+\fill[Pale,rounded corners=1pt] (0,2.4) rectangle (146,8.6);
+\node[text=Navy,font=\fontsize{12.5}{14.5}\selectfont] at (73,5.5) {$\mathbb E[\widehat g_{\rm path}]=\mathbb E[\widehat g_{\rm PG}]=\nabla_\theta J_\sigma$};
+\node[text=Muted,font=\fontsize{8.1}{9.5}\selectfont] at (73,.8) {Matched objective and noise; regularity conditions; action-independent baseline $b$.};
+\end{tikzpicture}
+\end{frame}
+% 10 — Q4: make the common gradient and its connection to CE explicit
+\subsection{Q4: Connecting the shared gradient to CE}
+\src{Final Report, Secs. 6.1--6.3 and Table 8, pp. 18--20; report(3).md, Q4. The ordinary CE gradient is recovered in the zero-noise limit. The production recipe differs from this idealized objective.}
+\begin{frame}[t]{Q4. Connecting the shared gradient to CE}
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,inner sep=0,outer sep=0]
+\path[use as bounding box] (0,0) rectangle (146,65);
+\node[anchor=west,text=CE,font=\fontsize{9}{10.5}\selectfont\bfseries] at (0,62) {03\enspace THE SHARED GRADIENT};
+\node[anchor=east,text=Muted,font=\fontsize{8.7}{10}\selectfont] at (146,62) {Shared log-score objective};
+\node[text=Navy,font=\fontsize{11}{13}\selectfont\bfseries] at (73,55.5) {Pathwise and score-function estimators};
+\fill[Pale,rounded corners=1pt] (0,44.8) rectangle (146,52.4);
+\node[text=Ink,font=\fontsize{12.4}{14.5}\selectfont] at (73,48.6) {$\mathbb E[\widehat g_{\rm path}]=\mathbb E[\widehat g_{\rm PG}]=(D_\theta z_\theta)^\top\bigl(q-\mathbb E_\varepsilon[A]\bigr)$};
+\draw[Muted,-{Latex[length=1.7mm]},line width=.55pt] (73,44.8)--(73,37.5);
+\node[anchor=west,text=Muted,font=\fontsize{9}{10.5}\selectfont] at (76,41.3) {$\sigma\to0$: $\mathbb E_\varepsilon[A]\to p_\theta$};
+\node[text=Ink,font=\fontsize{12.4}{14.5}\selectfont] at (73,33.7) {$-\nabla_\theta L_{\rm CE}=(D_\theta z_\theta)^\top(q-p_\theta)$};
+\node[text=Muted,font=\fontsize{9.3}{11}\selectfont] at (73,28.9) {Gradient descent direction for CE};
+\draw[Line,line width=.45pt] (0,25)--(146,25);
+\node[anchor=west,text=CE,font=\fontsize{9}{10.5}\selectfont\bfseries] at (0,21.7) {RLCD IN PRACTICE};
+\foreach \x/\lab/\detail in {0/Scoring objective/{Composite score\\Log-score truncation},50/Stochasticity/{Logit noise\\Sampled probability vectors},100/Gradient processing/{Policy gradient\\Group reward normalization}}{
+  \draw[Line,line width=.6pt] (\x,18.2)--(\x+46,18.2);
+  \node[anchor=west,text=Navy,font=\fontsize{10}{11.8}\selectfont\bfseries] at (\x,14.7) {\lab};
+  \node[anchor=north west,text=Ink,align=left,text width=45mm,font=\fontsize{9}{10.8}\selectfont] at (\x,11.5) {\detail};
+}
+\node[text=Navy,font=\fontsize{10.5}{12.2}\selectfont\bfseries] at (73,2.1) {Shared learning goal, different optimization dynamics.};
+\end{tikzpicture}
+\end{frame}
+
+\section{Discussion \& Conclusion}
+% 11 — Lessons from conducting the project: benchmark quality
+\subsection{What we learned: benchmark quality}
+\src{Final Report, Sec. 7.3, p. 23. Benchmark independence and reference-probability reliability. Potential overlap is not quantified; procedural targets can be valid under a known generative mechanism.}
+\begin{frame}[t]{What we learned: benchmark quality matters}
+\vspace{3mm}
+\begin{columns}[T,onlytextwidth]
+\column{.47\textwidth}
+{\color{CE}\rule{\linewidth}{.9pt}}\par\vspace{1.3mm}
+{\color{CE}\fontsize{10}{12}\selectfont\bfseries 01\enspace DATA SOURCES}\par\vspace{1mm}
+{\color{Navy}\fontsize{12.8}{15}\selectfont\bfseries Independent test sets}\par\vspace{1.7mm}
+{\centering
+\begin{tikzpicture}[x=1mm,y=1mm,inner sep=0,outer sep=0]
+\path[use as bounding box] (0,0) rectangle (65,31);
+\fill[LightBlue] (24,18) circle (11.5);
+\fill[LightGold] (41,18) circle (11.5);
+\begin{scope}\clip (24,18) circle (11.5);\fill[CE!18!LightGold] (41,18) circle (11.5);\end{scope}
+\draw[CE,line width=.8pt] (24,18) circle (11.5);
+\draw[RL,line width=.8pt] (41,18) circle (11.5);
+\node[font=\fontsize{11}{13}\selectfont\bfseries,text=CE] at (20.5,18) {Train};
+\node[font=\fontsize{11}{13}\selectfont\bfseries,text=RL] at (44.5,18) {Test};
+\node[font=\fontsize{8.5}{10}\selectfont,text=Muted] at (32.5,2.5) {Potential overlap from shared sources};
+\end{tikzpicture}\par}
+\vspace{2mm}
+{\color{Navy}\fontsize{11}{13}\selectfont\bfseries Trace data sources and keep evaluation independent.}\par
+\column{.47\textwidth}
+{\color{CE}\rule{\linewidth}{.9pt}}\par\vspace{1.3mm}
+{\color{CE}\fontsize{10}{12}\selectfont\bfseries 02\enspace LABEL QUALITY}\par\vspace{1mm}
+{\color{Navy}\fontsize{12.8}{15}\selectfont\bfseries Reliable probability targets}\par\vspace{1.7mm}
+{\centering
+\begin{tikzpicture}[x=1mm,y=1mm,>=Latex,inner sep=1mm,outer sep=0]
+\path[use as bounding box] (0,0) rectangle (65,31);
+\node[draw=Line,fill=Pale,rounded corners=1.5pt,text=Ink,font=\fontsize{9}{10.5}\selectfont,minimum width=57mm,minimum height=8mm] (sources) at (32.5,26) {Hard labels / rules / teacher predictions};
+\node[draw=CE!55,fill=LightBlue,rounded corners=1.5pt,text=CE,font=\fontsize{11}{13}\selectfont\bfseries,minimum width=23mm,minimum height=9mm] (q) at (15.5,12.5) {Proxy $q$};
+\node[draw=Line,fill=white,rounded corners=1.5pt,text=Navy,font=\fontsize{11}{13}\selectfont\bfseries,minimum width=23mm,minimum height=9mm] at (49.5,12.5) {True $q^*$};
+\draw[->,Muted,line width=.65pt] (sources.south) -- (q.north);
+\node[font=\fontsize{15}{17}\selectfont,text=Muted] at (32.5,12.5) {?};
+\node[font=\fontsize{8.5}{10}\selectfont,text=Muted] at (32.5,2.5) {Constructed and true probabilities may differ};
+\end{tikzpicture}\par}
+\vspace{2mm}
+{\color{Navy}\fontsize{11}{13}\selectfont\bfseries Use outcome evidence to validate probability targets.}\par
+\end{columns}
+\end{frame}
+% 12 — Future work: optimization and decision environments
+\subsection{Future work: model merging and long-horizon evaluation}
+\src{Final Report, Sec. 9 and Table 10, pp. 24--25; Sec. 7.3, p. 23. Model merging is an exploratory experiment; long-horizon evaluation is a proposed research direction.}
+\begin{frame}[t]{Future work: model merging and sequential decisions}
+\vspace*{-1mm}
+\kicker{01\enspace /\enspace Combining SFT and RL through model merging}
+\begin{columns}[T,onlytextwidth]
+\column{.29\textwidth}
+\minorhead{Weight interpolation}
+\vspace{.8mm}
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,inner sep=0,outer sep=0]
+\path[use as bounding box] (0,0) rectangle (40,9);
+\fill[RLFill] (0,0) rectangle (30,9);
+\fill[CE] (30,0) rectangle (40,9);
+\node[text=Navy,font=\fontsize{9}{10.5}\selectfont\bfseries] at (15,4.5) {75\% RL};
+\node[text=white,font=\fontsize{8}{9.5}\selectfont\bfseries,align=center] at (35,4.5) {25\% CE};
+\end{tikzpicture}\par\vspace{1mm}
+{\color{Navy}\fontsize{10.5}{12.5}\selectfont $\theta_{\rm merge}$\par $=0.75\theta_{\rm RL}+0.25\theta_{\rm CE}$\par}
+\vspace{.7mm}\microtext{A single model at inference.}
+\column{.68\textwidth}
+\minorhead{Exploratory merging results}
+{\fontsize{8.2}{9.7}\selectfont\setlength{\tabcolsep}{2.1pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+\toprule
+\rowcolor{TableHead} & \multicolumn{3}{c}{\textbf{Typed}} & \multicolumn{2}{c@{}}{\textbf{jev-bench}}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+\rowcolor{TableHead} \textbf{Checkpoint} & ACC $\uparrow$ & ECE $\downarrow$ & Brier $\downarrow$ & ECE $\downarrow$ & Brier $\downarrow$\\
+\midrule
+RL-v1 & 76.95\% & 0.1293 & 0.0567 & 0.1937 & 0.1695\\
+Merge (seed 0) & \textbf{77.45\%} & \textbf{0.1254} & 0.0562 & \textbf{0.1894} & \textbf{0.1650}\\
+Merge (seed 1) & 77.40\% & 0.1263 & \textbf{0.0548} & 0.1920 & 0.1668\\
+\bottomrule
+\end{tabularx}}\par\vspace{.8mm}
+\small Both merged models improve all four probability metrics over historical RL-v1.
+\end{columns}
+\vspace{1mm}
+\thinrule
+\kicker{02\enspace /\enspace Long-horizon probabilistic decisions}
+\begin{columns}[T,onlytextwidth]
+\column{.45\textwidth}
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,inner sep=0,outer sep=0,>=Latex]
+\path[use as bounding box] (0,4) rectangle (64,18);
+\foreach \x/\i in {6/1,28/2,50/3}{
+\node[draw=CE!60,fill=LightBlue,rounded corners=1.4pt,minimum width=11mm,minimum height=9mm,text=Navy,font=\fontsize{10.5}{12}\selectfont] (s\i) at (\x,11) {$s_{\i}$};
+}
+\draw[RL,-{Latex[length=1.8mm]},line width=.75pt] (s1.east)--node[above=1mm,text=RL,font=\scriptsize] {$a_1$} (s2.west);
+\draw[RL,-{Latex[length=1.8mm]},line width=.75pt] (s2.east)--node[above=1mm,text=RL,font=\scriptsize] {$a_2$} (s3.west);
+\draw[RL,-{Latex[length=1.5mm]},line width=.75pt] (s3.east)--(61,11);
+
+\end{tikzpicture}
+\column{.52\textwidth}
+\vspace{1mm}
+{\color{Navy}\bfseries From static predictions to sequential decisions.}\par\vspace{.7mm}
+\small Study how uncertainty evolves as actions shape future states and feedback.
+\end{columns}
+\end{frame}
+% 13 — Conclusion and application outlook
+\subsection{Conclusion: where SFT and RL add value}
+\src{Final Report, Secs. 7.2--7.3 and 8, Table 9. Long-horizon probabilistic decision-making is a future research direction; the current static evaluation does not test closed-loop trajectories.}
+\begin{frame}[c]
+\centering
+\vspace*{1mm}
+{\color{Navy}\fontsize{13}{16}\selectfont\bfseries SFT and RLCD: shared goals, complementary strengths.}\par
+\vfill
+{\color{Navy}\fontsize{14}{17}\selectfont\bfseries RL shines when actions shape the future.}\par
+\vspace{4mm}
+{\color{Navy}\fontsize{43}{43}\selectfont\bfseries MAKE RL\\GREAT AGAIN.\par}
+\vspace{3mm}
+{\color{Muted}\fontsize{14}{17}\selectfont\itshape Know when. Know why.}\par
+\vfill
+{\color{Muted}\fontsize{9}{11}\selectfont Thank you.}\par
+\vspace{2mm}
+\end{frame}
+\end{document}
